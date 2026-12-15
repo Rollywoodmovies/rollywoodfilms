@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RollywoodFilms Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09070b;color:white;font-family:Arial}
+header{background:#171219;padding:20px;color:#ff3155}
+header h2{margin:0}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:15px}
+nav button,button{
+background:#e92e50;color:white;border:0;
+padding:13px;border-radius:8px;font-weight:bold
+}
+main{padding:15px}
+.card{background:#19151c;padding:18px;border-radius:12px;margin-bottom:15px}
+input,select{
+width:100%;padding:13px;margin:8px 0;
+border:1px solid #39313b;border-radius:7px;
+background:#29232d;color:white
+}
+h3{color:#ff4965}
+</style>
+</head>
+<body>
+<header>
+<h2>RollywoodFilms</h2>
+<p>ADMIN DASHBOARD</p>
+</header>
+
+<nav>
+<button onclick="show('movies')">Add Movie</button>
+<button onclick="show('series')">Add Series</button>
+<button onclick="show('actors')">Actors</button>
+<button onclick="show('contact')">Contact</button>
+</nav>
+
+<main>
+<div class="card" id="movies">
+<h3>Kongeramo Filime</h3>
+<input id="movie" placeholder="Izina rya filime">
+<input id="poster" placeholder="Poster image URL">
+<select id="category">
+<option>Action</option>
+<option>Romance</option>
+<option>Comedy</option>
+<option>Adventure</option>
+<option>Drama</option>
+</select>
+<input id="watch" placeholder="Watch link">
+<input id="download" placeholder="Download link">
+<button onclick="saveMovie()">Save Movie</button>
+</div>
+
+<div class="card" id="series">
+<h3>Kongeramo Series</h3>
+<input placeholder="Izina rya Series">
+<input placeholder="Poster URL">
+<input placeholder="Watch link">
+<button onclick="alert('Series section ready for setup')">Save Series</button>
+</div>
+
+<div class="card" id="actors">
+<h3>Abasobanura</h3>
+<input placeholder="Izina ry'umusobanuzi">
+<input placeholder="Ifoto URL">
+<button onclick="alert('Actors section ready for setup')">Save Actor</button>
+</div>
+
+<div class="card" id="contact">
+<h3>Contact</h3>
+<p>Tuzayishyiramo nyuma.</p>
+</div>
+</main>
+
+<script>
+function show(id){
+document.getElementById(id).scrollIntoView();
+}
+function saveMovie(){
+let name=document.getElementById('movie').value;
+let poster=document.getElementById('poster').value;
+let category=document.getElementById('category').value;
+let watch=document.getElementById('watch').value;
+let download=document.getElementById('download').value;
+if(!name){alert('Andika izina rya filime');return;}
+let movies=JSON.parse(localStorage.getItem('movies')||'[]');
+movies.push({name,poster,category,watch,download});
+localStorage.setItem('movies',JSON.stringify(movies));
+alert('Movie saved on this device!');
+}
+</script>
+</body>
+</html>
