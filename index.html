@@ -297,14 +297,20 @@ footer a:hover{color:#ed344b}
   <button onclick="filterTab('series',this)">Series</button>
  </div>
 </section>
+<!-- MOVIES FROM ADMIN -->
+<section>
+ <div class="heading">
+  <h2>Filime nshya</h2>
+ </div>
+ <div class="movie-row" id="adminMovies"></div>
+</section>
 
 <!-- POPULAR -->
 <section>
- <div class="heading">
-  <h2>Filime zikunzwe</h2>
-  <a class="more" href="#">Byose →</a>
- </div>
-
+<div class="heading">
+ <h2>Filime zikunzwe</h2>
+ <a class="more" href="#">Byose →</a>
+</div>
  <div class="movie-row">
   <div class="movie" data-type="movie">
    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1">
@@ -449,6 +455,27 @@ function filterTab(type,button){
   m.style.display=(type==="all" || m.dataset.type===type)?"":"none";
  });
 }
+
+function loadAdminMovies(){
+ const movies = JSON.parse(localStorage.getItem("movies") || "[]");
+ const container = document.getElementById("adminMovies");
+
+ container.innerHTML = "";
+
+ movies.forEach(movie => {
+  container.innerHTML += `
+   <div class="movie">
+    <img src="${movie.poster}" alt="${movie.name}">
+    <span class="tag">${movie.category || "FILIME"}</span>
+    <h4>${movie.name}</h4>
+    <a href="${movie.watch}" class="watch">Watch</a>
+    <a href="${movie.download}" class="watch">Download</a>
+   </div>
+  `;
+ });
+}
+
+loadAdminMovies();
 </script>
 
 </body>
