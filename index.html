@@ -122,6 +122,51 @@ nav a:hover{color:#f33d53}
  padding:5px 9px;border-radius:4px;
  font-size:9px;margin-top:6px
 }
+/* FIREBASE MOVIE CARDS */
+.movie-card{
+ background:#19151c;
+ border-radius:14px;
+ overflow:hidden;
+ margin-bottom:20px;
+ box-shadow:0 5px 20px #0008;
+ flex:0 0 155px;
+}
+
+.poster{
+ width:100%;
+ height:220px;
+ object-fit:cover;
+ display:block;
+ border-radius:12px;
+ transition:transform .3s;
+ cursor:pointer;
+}
+
+.movie-card:hover .poster{
+ transform:scale(1.03);
+}
+
+.movie-details{
+ display:none;
+ padding:12px;
+}
+
+.movie-card.active .movie-details{
+ display:block;
+}
+
+.movie-details .watch{
+ display:block;
+ text-align:center;
+ margin:8px 0;
+ padding:10px;
+}
+
+@media(max-width:700px){
+ .movie-card{flex-basis:125px}
+ .poster{height:175px}
+}
+
 
 /* FOOTER */
 footer{
@@ -462,17 +507,26 @@ const db = getFirestore(app);
 // LOAD MOVIES
 let allMovies = [];
 
+
 function displayMovies(movies) {
   const container = document.getElementById("adminMovies");
   container.innerHTML = "";
 
   movies.forEach(movie => {
     const card = document.createElement("div");
-    card.className = "movie";
+    card.className = "movie-card";
 
     const img = document.createElement("img");
-    img.src = movie.poster || "";
+    img.className = "poster";
+    img.src = movie.poster || "https://placehold.co/300x450?text=No+Poster";
     img.alt = movie.name || "Film";
+
+    img.addEventListener("click", () => {
+      card.classList.toggle("active");
+    });
+
+    const details = document.createElement("div");
+    details.className = "movie-details";
 
     const tag = document.createElement("span");
     tag.className = "tag";
@@ -481,30 +535,34 @@ function displayMovies(movies) {
     const title = document.createElement("h4");
     title.textContent = movie.name || "Film";
 
-    const watch = document.createElement("a");
-    watch.className = "watch";
-    watch.textContent = "Watch";
-    watch.href = movie.watch || "#";
-    watch.target = "_blank";
-    watch.rel = "noopener noreferrer";
+    details.append(tag, title);
 
-    const download = document.createElement("a");
-    download.className = "watch";
-    download.textContent = "Download";
-    download.href = movie.download || "#";
-    download.target = "_blank";
-    download.rel = "noopener noreferrer";
+    if (movie.watch) {
+      const watch = document.createElement("a");
+      watch.className = "watch";
+      watch.textContent = "▶ WATCH";
+      watch.href = movie.watch;
+      watch.target = "_blank";
+      watch.rel = "noopener noreferrer";
+      details.appendChild(watch);
+    }
 
-    card.append(img, tag, title, watch, download);
+    if (movie.download) {
+      const download = document.createElement("a");
+      download.className = "watch";
+      download.textContent = "⬇ DOWNLOAD";
+      download.href = movie.download;
+      download.target = "_blank";
+      download.rel = "noopener noreferrer";
+      details.appendChild(download);
+    }
+
+    card.append(img, details);
     container.appendChild(card);
   });
 }
 
-// REAL-TIME FIRESTORE
-onSnapshot(
-  collection(db, "movies"),
-  snapshot => {
-    allMovies = snapshot.docs.map(doc => ({
+ t.docs.map(doc => ({
       id: doc.id,
       ...doc.data()
     }));
