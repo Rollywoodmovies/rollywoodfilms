@@ -408,6 +408,437 @@ onSnapshot(collection(db,"movies"),snapshot=>{
   option.textContent=movie.name || "Filime";
   commentMovie.appendChild(option);
 
+llywoodMovies Admin connected!");
+
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RollywoodMovies Admin</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#09070b;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#171219;padding:20px;
+ border-bottom:2px solid #e92e50
+}
+header h2{color:#ff4965;margin:0}
+header p{color:#aaa;font-size:12px}
+nav{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:9px;padding:14px
+}
+button{
+ background:#e92e50;color:white;border:0;
+ padding:13px;border-radius:8px;
+ font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5}
+main{padding:14px;max-width:800px;margin:auto}
+.card{
+ background:#19151c;padding:17px;
+ border-radius:12px;margin-bottom:17px
+}
+h3{color:#ff4965;margin-top:0}
+label{font-size:13px;color:#ddd}
+input,select,textarea{
+ width:100%;padding:13px;margin:8px 0 14px;
+ border:1px solid #39313b;border-radius:7px;
+ background:#29232d;color:white
+}
+textarea{min-height:90px}
+.preview{
+ width:120px;max-height:170px;
+ object-fit:cover;border-radius:9px;
+ display:none;margin:8px 0 15px
+}
+.full{width:100%}
+.status{font-size:13px;color:#ccc}
+.comment,.movie-list{
+ background:#29232d;padding:12px;
+ border-radius:8px;margin:10px 0
+}
+.comment small{color:#aaa}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>RollywoodMovies</h2>
+<p>ADMIN DASHBOARD</p>
+</header>
+
+<nav>
+<button onclick="show('movies')">🎬 Filime / Series</button>
+<button onclick="show('actors')">👤 Abasobanuzi</button>
+<button onclick="show('comments')">💬 Comments</button>
+<button onclick="show('manage')">📁 Filime zibitswe</button>
+</nav>
+
+<main>
+
+<section class="card" id="movies">
+<h3>Kongeramo Filime cyangwa Series</h3>
+
+<label>Izina rya filime</label>
+<input id="movieName" placeholder="Izina rya filime">
+
+<label>Description</label>
+<textarea id="description" placeholder="Ibisobanuro bya filime"></textarea>
+
+<label>Ubwoko</label>
+<select id="type">
+<option value="movie">Filime</option>
+<option value="series">Series</option>
+</select>
+
+<label>Category</label>
+<select id="category">
+<option>Action</option>
+<option>Romance</option>
+<option>Comedy</option>
+<option>Adventure</option>
+<option>Drama</option>
+<option>Horror</option>
+<option>History</option>
+<option>Other</option>
+</select>
+
+<label>Umusobanuzi</label>
+<select id="actorSelect">
+<option value="">Nta musobanuzi</option>
+</select>
+
+<label>Popular?</label>
+<select id="popular">
+<option value="false">Oya</option>
+<option value="true">Yego</option>
+</select>
+
+<label>Poster Image URL</label>
+<input id="posterURL" type="url"
+placeholder="https://example.com/poster.jpg">
+<img id="posterPreview" class="preview" alt="Poster preview">
+
+<label>Watch link</label>
+<input id="watch" type="url" placeholder="https://...">
+
+<label>Download link</label>
+<input id="download" type="url" placeholder="https://...">
+
+<button class="full" id="saveMovieBtn" onclick="saveMovie()">
+SAVE MOVIE
+</button>
+<p class="status" id="movieStatus"></p>
+</section>
+
+<section class="card" id="actors">
+<h3>Kongeramo Umusobanuzi</h3>
+
+<label>Izina ry'umusobanuzi</label>
+<input id="actorName" placeholder="Izina">
+
+<label>Actor Image URL</label>
+<input id="actorURL" type="url"
+placeholder="https://example.com/actor.jpg">
+<img id="actorPreview" class="preview" alt="Actor preview">
+
+<button class="full" id="saveActorBtn" onclick="saveActor()">
+SAVE ACTOR
+</button>
+<p class="status" id="actorStatus"></p>
+</section>
+
+<section class="card" id="comments">
+<h3>Comments z'abarebye filime</h3>
+
+<label>Hitamo filime</label>
+<select id="commentMovie" onchange="loadComments()">
+<option value="">Hitamo filime</option>
+</select>
+
+<div id="commentsList">
+<p class="status">Hitamo filime urebe comments.</p>
+</div>
+</section>
+
+<section class="card" id="manage">
+<h3>Filime zibitswe muri Firebase</h3>
+<div id="savedMovies">
+<p class="status">Filime zirimo gushakishwa...</p>
+</div>
+</section>
+
+</main>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+ getFirestore,collection,addDoc,
+ onSnapshot,serverTimestamp,
+ getDocs,query,orderBy
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyAG37z5ZKSLiBsGFPz3zpqMqL9uxpdpKwI",
+ authDomain: "rollywoodflims.firebaseapp.com",
+ databaseURL: "https://rollywoodflims-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId: "rollywoodflims",
+ storageBucket: "rollywoodflims.firebasestorage.app",
+ messagingSenderId: "574130254762",
+ appId: "1:574130254762:web:f97c69ffbcbdb77a1771d3",
+ measurementId: "G-S2ZC1GQ6ZR"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+
+window.show=function(id){
+ document.getElementById(id).scrollIntoView({
+  behavior:"smooth"
+ });
+};
+
+// IMAGE URL PREVIEW
+
+function previewURL(inputId,previewId){
+ const input=document.getElementById(inputId);
+ const preview=document.getElementById(previewId);
+
+ input.addEventListener("input",()=>{
+  const url=input.value.trim();
+
+  if(!url){
+   preview.style.display="none";
+   return;
+  }
+
+  try{
+   const parsed=new URL(url);
+
+   if(!["https:","http:"].includes(parsed.protocol)){
+    throw new Error("Invalid URL");
+   }
+
+   preview.onerror=()=>{
+    preview.style.display="none";
+   };
+
+   preview.onload=()=>{
+    preview.style.display="block";
+   };
+
+   preview.src=url;
+
+  }catch(error){
+   preview.style.display="none";
+  }
+ });
+}
+
+previewURL("posterURL","posterPreview");
+previewURL("actorURL","actorPreview");
+
+// CHECK IMAGE URL
+
+function validURL(value){
+ try{
+  const url=new URL(value);
+  return ["https:","http:"].includes(url.protocol);
+ }catch{
+  return false;
+ }
+}
+
+// LOAD ACTORS
+
+const actorSelect=document.getElementById("actorSelect");
+
+onSnapshot(collection(db,"actors"),snapshot=>{
+
+ actorSelect.innerHTML=
+ '<option value="">Nta musobanuzi wahisemo</option>';
+
+ snapshot.forEach(doc=>{
+  const actor=doc.data();
+  const option=document.createElement("option");
+
+  option.value=doc.id;
+  option.textContent=actor.name || "Umusobanuzi";
+
+  actorSelect.appendChild(option);
+ });
+
+},error=>{
+ console.error(error);
+ document.getElementById("actorStatus").textContent=
+ "Abasobanuzi ntibashoboye gufunguka.";
+});
+
+// SAVE ACTOR
+
+window.saveActor=async function(){
+
+ const name=document.getElementById("actorName").value.trim();
+ const photo=document.getElementById("actorURL").value.trim();
+
+ const status=document.getElementById("actorStatus");
+ const btn=document.getElementById("saveActorBtn");
+
+ if(!name || !photo){
+  alert("Andika izina n'ifoto URL.");
+  return;
+ }
+
+ if(!validURL(photo)){
+  alert("Shyiramo Image URL nyayo itangizwa na https://");
+  return;
+ }
+
+ try{
+
+  btn.disabled=true;
+  status.textContent="Umusobanuzi ari kubikwa...";
+
+  await addDoc(collection(db,"actors"),{
+   name:name,
+   photo:photo,
+   createdAt:serverTimestamp()
+  });
+
+  document.getElementById("actorName").value="";
+  document.getElementById("actorURL").value="";
+  document.getElementById("actorPreview").style.display="none";
+
+  status.textContent="Umusobanuzi yongewemo neza!";
+  alert("Umusobanuzi yongewemo!");
+
+ }catch(error){
+  console.error(error);
+  alert("Ikibazo: "+error.message);
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+// SAVE MOVIE
+
+window.saveMovie=async function(){
+
+ const name=document.getElementById("movieName").value.trim();
+ const description=document.getElementById("description").value.trim();
+ const type=document.getElementById("type").value;
+ const category=document.getElementById("category").value;
+
+ const actorId=actorSelect.value;
+ const actorName=actorSelect.selectedOptions[0]?.textContent || "";
+
+ const popular=document.getElementById("popular").value==="true";
+
+ const poster=document.getElementById("posterURL").value.trim();
+ const watch=document.getElementById("watch").value.trim();
+ const download=document.getElementById("download").value.trim();
+
+ const status=document.getElementById("movieStatus");
+ const btn=document.getElementById("saveMovieBtn");
+
+ if(!name || !description || !poster){
+  alert("Uzuza izina, description na Poster URL.");
+  return;
+ }
+
+ if(!validURL(poster)){
+  alert("Poster igomba kuba Image URL nyayo.");
+  return;
+ }
+
+ if(watch && !validURL(watch)){
+  alert("Watch link si URL nyayo.");
+  return;
+ }
+
+ if(download && !validURL(download)){
+  alert("Download link si URL nyayo.");
+  return;
+ }
+
+ try{
+
+  btn.disabled=true;
+  status.textContent="Filime iri kubikwa...";
+
+  await addDoc(collection(db,"movies"),{
+   name:name,
+   description:description,
+   type:type,
+   category:category,
+   actorId:actorId,
+   actorName:actorId ? actorName : "",
+   popular:popular,
+   poster:poster,
+   watch:watch,
+   download:download,
+   createdAt:serverTimestamp()
+  });
+
+  alert("Filime yabitswe neza!");
+
+  document.getElementById("movieName").value="";
+  document.getElementById("description").value="";
+  document.getElementById("posterURL").value="";
+  document.getElementById("posterPreview").style.display="none";
+  document.getElementById("watch").value="";
+  document.getElementById("download").value="";
+  document.getElementById("popular").value="false";
+  actorSelect.value="";
+
+  status.textContent="Byarangiye neza!";
+
+ }catch(error){
+  console.error(error);
+  alert("Firebase Error: "+error.message);
+  status.textContent="Habaye ikibazo mu kubika filime.";
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+// LOAD MOVIES
+
+const commentMovie=document.getElementById("commentMovie");
+const savedMovies=document.getElementById("savedMovies");
+
+onSnapshot(collection(db,"movies"),snapshot=>{
+
+ commentMovie.innerHTML=
+ '<option value="">Hitamo filime</option>';
+
+ savedMovies.innerHTML="";
+
+ snapshot.forEach(doc=>{
+
+  const movie=doc.data();
+
+  const option=document.createElement("option");
+  option.value=doc.id;
+  option.textContent=movie.name || "Filime";
+
+  commentMovie.appendChild(option);
+
   const item=document.createElement("div");
   item.className="movie-list";
 
@@ -416,12 +847,14 @@ onSnapshot(collection(db,"movies"),snapshot=>{
 
   const info=document.createElement("p");
   info.className="status";
-  info.textContent=(movie.type==="series"?"Series":"Filime")
+  info.textContent=
+   (movie.type==="series"?"Series":"Filime")
    +" • "+(movie.category || "")
    +" • "+(movie.popular?"Popular":"");
 
   item.append(title,info);
   savedMovies.appendChild(item);
+
  });
 
  if(snapshot.empty){
@@ -433,7 +866,8 @@ onSnapshot(collection(db,"movies"),snapshot=>{
  savedMovies.textContent="Ntibyashobotse kubona filime.";
 });
 
-// LOAD COMMENTS FOR SELECTED MOVIE
+// LOAD COMMENTS
+
 window.loadComments=async function(){
 
  const movieId=commentMovie.value;
@@ -449,6 +883,7 @@ window.loadComments=async function(){
  list.textContent="Comments zirimo gushakishwa...";
 
  try{
+
   const commentsRef=collection(db,"movies",movieId,"comments");
   const q=query(commentsRef,orderBy("createdAt","desc"));
   const result=await getDocs(q);
@@ -456,11 +891,12 @@ window.loadComments=async function(){
   list.innerHTML="";
 
   if(result.empty){
-   list.textContent="Nta comments zirandikwa kuri iyi filime.";
+   list.textContent="Nta comments zirandikwa.";
    return;
   }
 
   result.forEach(doc=>{
+
    const data=doc.data();
 
    const box=document.createElement("div");
@@ -479,6 +915,7 @@ window.loadComments=async function(){
 
    box.append(author,message,date);
    list.appendChild(box);
+
   });
 
  }catch(error){
@@ -492,3 +929,4 @@ console.log("RollywoodMovies Admin connected!");
 </script>
 </body>
 </html>
+ 
