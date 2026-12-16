@@ -434,49 +434,130 @@ footer a:hover{color:#ed344b}
  <a href="#"><span>•••</span>Ibindi</a>
 </div>
 
-<script>
-function searchMovies(){
- let value=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll(".movie").forEach(m=>{
-  m.style.display=m.innerText.toLowerCase().includes(value)
-  ?"":"none";
- });
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+// FIREBASE CONFIG
+const firebaseConfig = {
+  apiKey: "AIzaSyAG37z5ZKSLiBsGFPz3zpqMqL9uxpdpKwI",
+  authDomain: "rollywoodflims.firebaseapp.com",
+  databaseURL: "https://rollywoodflims-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "rollywoodflims",
+  storageBucket: "rollywoodflims.firebasestorage.app",
+  messagingSenderId: "574130254762",
+  appId: "1:574130254762:web:f97c69ffbcbdb77a1771d3",
+  measurementId: "G-S2ZC1GQ6ZR"
+};
+
+// CONNECT FIREBASE
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// LOAD MOVIES
+let allMovies = [];
+
+function displayMovies(movies) {
+  const container = document.getElementById("adminMovies");
+  container.innerHTML = "";
+
+  movies.forEach(movie => {
+    const card = document.createElement("div");
+    card.className = "movie";
+
+    const img = document.createElement("img");
+    img.src = movie.poster || "";
+    img.alt = movie.name || "Film";
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = movie.category || "FILIME";
+
+    const title = document.createElement("h4");
+    title.textContent = movie.name || "Film";
+
+    const watch = document.createElement("a");
+    watch.className = "watch";
+    watch.textContent = "Watch";
+    watch.href = movie.watch || "#";
+    watch.target = "_blank";
+    watch.rel = "noopener noreferrer";
+
+    const download = document.createElement("a");
+    download.className = "watch";
+    download.textContent = "Download";
+    download.href = movie.download || "#";
+    download.target = "_blank";
+    download.rel = "noopener noreferrer";
+
+    card.append(img, tag, title, watch, download);
+    container.appendChild(card);
+  });
 }
 
-document.getElementById("search").addEventListener("input",searchMovies);
+// REAL-TIME FIRESTORE
+onSnapshot(
+  collection(db, "movies"),
+  snapshot => {
+    allMovies = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
 
-function filterTab(type,button){
- document.querySelectorAll(".tabs button").forEach(b=>{
-  b.classList.remove("active");
- });
- button.classList.add("active");
+    displayMovies(allMovies);
+  },
+  error => {
+    console.error("Firebase error:", error);
+    document.getElementById("adminMovies").textContent =
+      "Habaye ikibazo mu gufungura amafilime.";
+  }
+);
 
- document.querySelectorAll(".movie").forEach(m=>{
-  m.style.display=(type==="all" || m.dataset.type===type)?"":"none";
- });
-}
+// SEARCH
+window.searchMovies = function() {
+  const value = document.getElementById("search")
+    .value.toLowerCase();
 
-function loadAdminMovies(){
- const movies = JSON.parse(localStorage.getItem("movies") || "[]");
- const container = document.getElementById("adminMovies");
+  const filtered = allMovies.filter(movie =>
+    (movie.name || "").toLowerCase().includes(value)
+  );
 
- container.innerHTML = "";
+  displayMovies(filtered);
+};
 
- movies.forEach(movie => {
-  container.innerHTML += `
-   <div class="movie">
-    <img src="${movie.poster}" alt="${movie.name}">
-    <span class="tag">${movie.category || "FILIME"}</span>
-    <h4>${movie.name}</h4>
-    <a href="${movie.watch}" class="watch">Watch</a>
-    <a href="${movie.download}" class="watch">Download</a>
-   </div>
-  `;
- });
-}
+document.getElementById("search")
+  .addEventListener("input", window.searchMovies);
 
-loadAdminMovies();
+// FILTER TABS
+window.filterTab = function(type, button) {
+  document.querySelectorAll(".tabs button").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  if (type === "all") {
+    displayMovies(allMovies);
+  } else {
+    const filtered = allMovies.filter(movie => {
+      const category = (movie.category || "").toLowerCase();
+
+      return type === "series"
+        ? category.includes("series")
+        : !category.includes("series");
+    });
+
+    displayMovies(filtered);
+  }
+};
 </script>
+
+
 
 </body>
 </html>
