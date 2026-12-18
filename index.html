@@ -12,8 +12,16 @@ a{text-decoration:none;color:inherit}button{cursor:pointer}
 header{height:75px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242429;position:sticky;top:0;background:#09090c;z-index:50}
 .logo{font-size:23px;font-weight:bold;color:#f33d53}.logo span{color:white}
 nav{display:flex;gap:27px}nav a{font-size:13px;color:#ccc}
-.search{display:flex;align-items:center}.search input{width:200px;background:#17171c;border:1px solid #333;border-radius:25px;padding:12px;color:white;outline:none}
+.search{display:flex;align-items:center;position:relative}
+.search input{width:200px;background:#17171c;border:1px solid #333;border-radius:25px;padding:12px;color:white;outline:none}
+.search input:focus{border-color:#ed344b}
 .search button{background:#e72d44;border:0;color:white;padding:12px 17px;border-radius:10px;margin-left:5px}
+.search-box{position:absolute;top:calc(100% + 8px);left:0;width:calc(100% - 48px);min-width:200px;background:#17171c;border:1px solid #38383f;border-radius:10px;z-index:200;max-height:300px;overflow-y:auto;box-shadow:0 8px 25px #0009}
+.search-box[hidden]{display:none}
+.search-result{padding:11px 12px;color:white;font-size:13px;cursor:pointer;border-bottom:1px solid #333}
+.search-result:last-child{border-bottom:0}
+.search-result:hover,.search-result:focus{background:#292930;outline:none}
+.search-empty{padding:12px;color:#ff8794;font-size:13px}
 .hero{margin-top:25px;display:grid;grid-template-columns:2.3fr 1fr;gap:20px}
 .feature{min-height:320px;border-radius:18px;background:linear-gradient(90deg,#000 5%,#0004),url('https://images.unsplash.com/photo-1536440136628-849c177e76a1') center/cover;display:flex;align-items:end;padding:30px}
 .feature small{color:#e8c45d}.feature h1{font-size:36px;margin:12px 0}.feature p{color:#ddd;font-size:14px;line-height:1.6}
@@ -22,8 +30,10 @@ nav{display:flex;gap:27px}nav a{font-size:13px;color:#ccc}
 .heading{display:flex;justify-content:space-between;align-items:center;margin:38px 0 20px}.heading h2{font-size:21px}
 .heading h2:before{content:"";display:inline-block;width:5px;height:27px;background:#ed344b;margin-right:10px;vertical-align:middle;border-radius:5px}
 .people{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:5px 0 15px}
-.person{flex:0 0 105px;text-align:center}.person img{width:95px;height:95px;border-radius:50%;object-fit:cover;border:2px solid #27272d;background:#242429}
+.person{flex:0 0 105px;text-align:center;background:transparent;border:0;color:white;padding:0;cursor:pointer}
+.person img{width:95px;height:95px;border-radius:50%;object-fit:cover;border:2px solid #27272d;background:#242429}
 .person h4{font-size:13px;margin-top:9px;color:#ddd}
+.person.active img{border:3px solid #ed344b;box-shadow:0 0 0 3px #ed344b33}
 .genres{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
 .genres button{flex-shrink:0;background:#1a1a20;color:#ddd;border:1px solid #333;border-radius:30px;padding:13px 20px;font-size:13px}
 .genres button.active{background:#ed344b;color:white}
@@ -52,6 +62,7 @@ footer h3{font-size:16px;margin-bottom:18px}footer p,footer a{display:block;colo
 @media(max-width:700px){
 .container{padding:0 15px}header{height:65px}nav,.now{display:none}.logo{font-size:18px}
 .search input{width:115px;padding:10px;font-size:11px}.search button{padding:10px}
+.search-box{width:calc(100% - 42px);min-width:155px;top:calc(100% + 7px)}
 .hero{grid-template-columns:1fr}.feature{min-height:250px;padding:20px}.feature h1{font-size:27px}
 .heading{margin:30px 0 16px}.heading h2{font-size:18px}
 .person{flex-basis:95px}.person img{width:85px;height:85px}
@@ -66,7 +77,11 @@ footer h3{font-size:16px;margin-bottom:18px}footer p,footer a{display:block;colo
 <header>
  <div class="logo">Rollywood<span>Films</span></div>
  <nav><a href="#">AHABANZA</a><a href="#filime">FILIME</a><a href="#series">SERIES</a><a href="#abasobanuzi">ABASOBANUZI</a></nav>
- <div class="search"><input id="search" placeholder="Shakisha filime..." aria-label="Shakisha filime"><button id="searchBtn" aria-label="Shakisha">⌕</button></div>
+ <div class="search">
+  <input id="search" placeholder="Shakisha filime..." aria-label="Shakisha filime" autocomplete="off">
+  <button id="searchBtn" aria-label="Shakisha">⌕</button>
+  <div id="searchSuggestions" class="search-box" role="listbox" hidden></div>
+ </div>
 </header>
 
 <section class="hero">
@@ -119,7 +134,7 @@ const firebaseConfig={
 };
 const app=initializeApp(firebaseConfig),db=getDatabase(app);
 const $=id=>document.getElementById(id);
-let allMovies=[],activeFilter="all",activeCategory="",searchTerm="";
+let allMovies=[],activeFilter="all",activeCategory="",searchTerm="",selectedActorId="",selectedActorName="";
 
 function safeURL(value){
  try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}
@@ -134,7 +149,7 @@ function makeMovieCard(movie){
  const title=document.createElement("h4");title.textContent=movie.name||"Filime";
  const meta=document.createElement("div");meta.className="movie-meta";
  const category=document.createElement("span");category.textContent=movie.category||"Other";
- const type=document.createElement("span");type.className="movie-type";type.textContent=movie.type==="series"?" • Series":" • Filime";
+ const type=document.createElement("span");type.className="movie-type";type.textContent=String(movie.type||"movie").toLowerCase()==="series"?" • Series":" • Filime";
  meta.append(category,type);
  const actor=document.createElement("div");actor.className="movie-actor";
  const mic=document.createElement("span");mic.className="mic";mic.textContent="🎙";
@@ -152,18 +167,19 @@ function renderRow(id,movies,emptyText){
 }
 function visibleMovies(){
  return allMovies.filter(m=>{
-  const text=[m.name,m.description,m.category,m.actorName].map(x=>String(x||"").toLowerCase()).join(" ");
+  const name=String(m.name||"").trim().toLowerCase();
   const type=String(m.type||"movie").toLowerCase();
-  return (!searchTerm||text.includes(searchTerm))&&
+  return (!searchTerm||name.startsWith(searchTerm))&&
    (activeFilter==="all"||(activeFilter==="series"?type==="series":type!=="series"))&&
    (!activeCategory||String(m.category||"").toLowerCase()===activeCategory.toLowerCase());
  });
 }
 function renderMovies(){
  const list=visibleMovies().sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
- renderRow("newMovies",list.filter(m=>String(m.type||"movie").toLowerCase()!=="series"),"Nta filime zihari.");
- renderRow("popularMovies",list.filter(m=>m.popular===true||m.popular==="true"),"Nta filime zashyizwe muri Popular na Admin.");
- renderRow("newSeries",list.filter(m=>String(m.type||"").toLowerCase()==="series"),"Nta series zirashyirwamo.");
+ const noResults=searchTerm?"Nta filime ibonetse.":"Nta filime zihari.";
+ renderRow("newMovies",list.filter(m=>String(m.type||"movie").toLowerCase()!=="series"),noResults);
+ renderRow("popularMovies",list.filter(m=>m.popular===true||m.popular==="true"),searchTerm?noResults:"Nta filime zashyizwe muri Popular na Admin.");
+ renderRow("newSeries",list.filter(m=>String(m.type||"").toLowerCase()==="series"),searchTerm?noResults:"Nta series zirashyirwamo.");
  const categories=[...new Set(allMovies.map(m=>m.category).filter(Boolean))];
  const wrap=$("categorySections");wrap.replaceChildren();
  categories.forEach(cat=>{
@@ -177,14 +193,38 @@ function renderMovies(){
 }
 function renderActors(data){
  const el=$("actorsList");el.replaceChildren();
- const actors=Object.values(data||{});
- if(!actors.length){const p=document.createElement("p");p.className="empty-message";p.textContent="Nta basobanuzi barashyirwamo.";el.append(p);return}
- actors.forEach(actor=>{
+ const actors=Object.entries(data||{});
+ if(!actors.length){
+  const p=document.createElement("p");p.className="empty-message";p.textContent="Nta basobanuzi barashyirwamo.";el.append(p);return;
+ }
+ actors.forEach(([id,actor])=>{
   const item=document.createElement("div");item.className="person";
+  item.style.cursor="pointer";
+  item.setAttribute("role","button");
+  item.setAttribute("tabindex","0");
+  item.setAttribute("aria-label","Reba filime zasobanuwe na "+(actor.name||"uyu musobanuzi"));
   const img=document.createElement("img");img.loading="lazy";img.alt=actor.name||"Umusobanuzi";
   img.src=safeURL(actor.photo)?actor.photo:"https://placehold.co/100x100";
   const name=document.createElement("h4");name.textContent=actor.name||"Umusobanuzi";
-  item.append(img,name);el.append(item);
+  item.append(img,name);
+
+  const chooseActor=()=>{
+   selectedActorId=selectedActorId===id?"":id;
+   selectedActorName=selectedActorId?(actor.name||"Umusobanuzi"):"";
+   activeFilter="all";
+   activeCategory="";
+   updateTabs();
+   renderGenres();
+   renderMovies();
+   if(selectedActorId){
+    $("filime").scrollIntoView({behavior:"smooth",block:"start"});
+   }
+  };
+  item.addEventListener("click",chooseActor);
+  item.addEventListener("keydown",e=>{
+   if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseActor();}
+  });
+  el.append(item);
  });
 }
 function renderGenres(){
@@ -233,16 +273,87 @@ $("tabs").addEventListener("click",e=>{
  const b=e.target.closest("button[data-filter]");if(!b)return;
  activeFilter=b.dataset.filter;activeCategory="";updateTabs();renderGenres();renderMovies();
 });
-function search(){searchTerm=$("search").value.trim().toLowerCase();renderMovies()}
-$("search").addEventListener("input",search);$("searchBtn").addEventListener("click",search);
+
+// SEARCH: autocomplete y'amazina ya filime uko uyandika
+function search(){
+ const input=$("search");
+ const box=$("searchSuggestions");
+ searchTerm=input.value.trim().toLocaleLowerCase();
+
+ box.replaceChildren();
+ if(!searchTerm){
+  box.hidden=true;
+  renderMovies();
+  return;
+ }
+
+ const matches=allMovies.filter(m=>
+  String(m.name||"").trim().toLocaleLowerCase().startsWith(searchTerm)
+ );
+
+ box.hidden=false;
+ if(!matches.length){
+  const empty=document.createElement("div");
+  empty.className="search-empty";
+  empty.textContent="Nta filime ibonetse.";
+  box.append(empty);
+  renderMovies();
+  return;
+ }
+
+ matches.slice(0,10).forEach(movie=>{
+  const item=document.createElement("div");
+  item.className="search-result";
+  item.textContent=movie.name||"Filime";
+  item.setAttribute("role","option");
+  item.tabIndex=0;
+
+  const chooseMovie=()=>{
+   input.value=movie.name||"";
+   searchTerm=String(movie.name||"").trim().toLocaleLowerCase();
+   box.hidden=true;
+   activeFilter="all";
+   activeCategory="";
+   updateTabs();
+   renderGenres();
+   renderMovies();
+   $("filime").scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  item.addEventListener("click",chooseMovie);
+  item.addEventListener("keydown",e=>{
+   if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseMovie()}
+  });
+  box.append(item);
+ });
+
+ renderMovies();
+}
+$("search").addEventListener("input",search);
+$("searchBtn").addEventListener("click",search);
+$("search").addEventListener("keydown",e=>{
+ if(e.key==="Escape")$("searchSuggestions").hidden=true;
+ if(e.key==="Enter"){
+  const first=$("searchSuggestions").querySelector(".search-result");
+  if(first)first.click();
+ }
+});
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".search"))$("searchSuggestions").hidden=true;
+});
 
 onValue(ref(db,"movies"),snap=>{
  const data=snap.val()||{};
  allMovies=Object.entries(data).map(([id,m])=>({id,...(m||{})}));
  renderGenres();renderMovies();
-},err=>{console.error("Movies:",err);renderRow("newMovies",[],"Ntibyashobotse gufungura filime. Reba Internet na Firebase Rules.")});
+ 
+ // Iyo filime zije nyuma yo kwandika, autocomplete nayo ihita ivugururwa.
+ if($("search").value.trim())search();
+},err=>{
+ console.error("Movies:",err);
+ renderRow("newMovies",[],"Ntibyashobotse gufungura filime. Reba Internet na Firebase Rules.");
+});
 onValue(ref(db,"actors"),snap=>renderActors(snap.val()||{}),err=>console.error("Actors:",err));
 onValue(ref(db,"siteSettings"),snap=>applySettings(snap.val()||{}),err=>console.error("Settings:",err));
 </script>
 </body>
-  </html>
+</html>
