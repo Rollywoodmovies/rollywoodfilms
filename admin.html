@@ -5,113 +5,179 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RollywoodFilms Admin</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#09070b;color:#fff;font-family:Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#09070b;color:#fff;font-family:Arial,sans-serif}
 header{background:#171219;padding:18px;border-bottom:2px solid #e92e50;position:sticky;top:0;z-index:5}
-header h2{color:#ff4965;margin:0}header p{color:#aaa;margin:6px 0 0;font-size:13px}
-main{padding:14px;max-width:900px;margin:auto}.card{background:#19151c;padding:17px;border-radius:12px;margin-bottom:17px}
-h3{color:#ff4965;margin:0 0 14px}label{font-size:14px;display:block}
+header h2{color:#ff4965;margin:0}
+header p{color:#aaa;margin:6px 0 0;font-size:13px}
+main{padding:14px;max-width:900px;margin:auto}
+.card{background:#19151c;padding:17px;border-radius:12px;margin-bottom:17px}
+h3{color:#ff4965;margin:0 0 14px}
+label{font-size:14px;display:block}
 input,select,textarea{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #39313b;border-radius:7px;background:#29232d;color:white}
-textarea{min-height:85px;resize:vertical}button{background:#e92e50;color:white;border:0;padding:12px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}.full{width:100%}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:12px;max-width:900px;margin:auto}
-.status{font-size:13px;color:#ddd;overflow-wrap:anywhere;line-height:1.5}.hidden{display:none!important}
+textarea{min-height:85px;resize:vertical}
+button{background:#e92e50;color:white;border:0;padding:12px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.full{width:100%}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:12px;max-width:900px;margin:auto}
+.status{font-size:13px;color:#ddd;overflow-wrap:anywhere;line-height:1.5}
+.hidden{display:none!important}
 .preview{width:115px;max-height:155px;object-fit:cover;display:none;border-radius:8px;margin:0 0 12px}
 .item{background:#29232d;padding:12px;border-radius:9px;margin:10px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.item img{width:65px;height:85px;object-fit:cover;border-radius:6px}.item .info{flex:1;min-width:130px;overflow-wrap:anywhere}
-.item p{font-size:12px;color:#aaa;margin:5px 0}.actions{display:flex;gap:7px;flex-wrap:wrap}
-.secondary{background:#514655}.danger{background:#a51e38}.small{padding:9px 11px;font-size:12px}
-hr{border:0;border-top:1px solid #39313b;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.note{font-size:12px;color:#bdb5c2;line-height:1.6}.section{scroll-margin-top:90px}
+.item img{width:65px;height:85px;object-fit:cover;border-radius:6px}
+.item .info{flex:1;min-width:130px;overflow-wrap:anywhere}
+.item p{font-size:12px;color:#aaa;margin:5px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.secondary{background:#514655}
+.danger{background:#a51e38}
+.small{padding:9px 11px;font-size:12px}
+hr{border:0;border-top:1px solid #39313b;margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:12px;color:#bdb5c2;line-height:1.6}
+.section{scroll-margin-top:90px}
 @media(max-width:480px){.grid{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}.item{align-items:flex-start}}
 </style>
 </head>
 <body>
-<header><h2>RollywoodFilms</h2><p>ADMIN DASHBOARD — Genzura ibiri kuri website</p></header>
+<header>
+  <h2>RollywoodFilms</h2>
+  <p>ADMIN DASHBOARD — Genzura ibiri kuri website</p>
+</header>
 
 <main id="loginBox">
 <section class="card">
-<h3>Admin Login</h3>
-<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Email ya Admin">
-<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
-<button class="full" id="loginBtn">LOGIN</button><p id="loginStatus" class="status"></p>
+  <h3>Admin Login</h3>
+  <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Email ya Admin">
+  <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+  <button class="full" id="loginBtn">LOGIN</button>
+  <p id="loginStatus" class="status"></p>
 </section>
 </main>
 
 <div id="dashboard" class="hidden">
 <nav>
-<button onclick="showSection('site')">🏠 Ahabanza / Website</button>
-<button onclick="showSection('movies')">🎬 Filime / Series</button>
-<button onclick="showSection('actors')">🎙 Abasobanuzi</button>
-<button onclick="showSection('comments')">💬 Comments</button>
-<button onclick="showSection('manage')">📁 Ibyabitswe</button>
-<button id="logoutBtn" class="secondary">LOGOUT</button>
+  <button onclick="showSection('site')">🏠 Ahabanza / Website</button>
+  <button onclick="showSection('movies')">🎬 Filime / Series</button>
+  <button onclick="showSection('seasons')">📺 Seasons / Episodes</button>
+  <button onclick="showSection('actors')">🎙 Abasobanuzi</button>
+  <button onclick="showSection('comments')">💬 Comments</button>
+  <button onclick="showSection('manage')">📁 Ibyabitswe</button>
+  <button id="logoutBtn" class="secondary">LOGOUT</button>
 </nav>
+
 <main>
 <section class="card section" id="site">
-<h3>Genzura ibigaragara kuri homepage</h3>
-<p class="note">Ibi bibikwa muri Firebase kuri <b>siteSettings</b>. Homepage yawe nayo igomba kuba yarahujwe n'iyi path kugira ngo impinduka zihite zigaragara ku bashyitsi.</p>
-<label>Izina / umutwe wa Hero</label><input id="heroTitle" placeholder="Ikaze kuri RollywoodFilms">
-<label>Agatwe gato ka Hero</label><input id="heroBadge" placeholder="FILIME YATORANYIJWE">
-<label>Ibisobanuro bya Hero</label><textarea id="heroText" placeholder="Menya filime nshya..."></textarea>
-<label>Hero background image URL</label><input id="heroImage" type="url" placeholder="https://..."><img id="heroPreview" class="preview" alt="Hero preview">
-<label>Text ya button ya Hero</label><input id="heroButton" placeholder="Reba filime">
-<label>Link ya button ya Hero</label><input id="heroLink" placeholder="#filime cyangwa https://...">
-<hr>
-<h3>Igice "Iziri kurebwa ubu"</h3>
-<p class="note">Uzuza amakuru y'ibintu bitatu bigaragara ku ruhande rw'iburyo.</p>
-<div class="grid">
-<div><label>Izina 1</label><input id="now1Title"><label>Ifoto 1 URL</label><input id="now1Image" type="url"></div>
-<div><label>Izina 2</label><input id="now2Title"><label>Ifoto 2 URL</label><input id="now2Image" type="url"></div>
-<div><label>Izina 3</label><input id="now3Title"><label>Ifoto 3 URL</label><input id="now3Image" type="url"></div>
-</div>
-<hr>
-<h3>Amakuru yo muri footer</h3>
-<label>Ubusobanuro bwa RollywoodFilms</label><textarea id="footerText"></textarea>
-<div class="grid">
-<div><label>YouTube URL</label><input id="youtube" type="url"></div>
-<div><label>Instagram URL</label><input id="instagram" type="url"></div>
-<div><label>TikTok URL</label><input id="tiktok" type="url"></div>
-<div><label>Email yo kwandikiraho</label><input id="contactEmail" type="email"></div>
-</div>
-<button class="full" id="saveSettingsBtn">SAVE HOMEPAGE SETTINGS</button><p id="settingsStatus" class="status"></p>
+  <h3>Genzura ibigaragara kuri homepage</h3>
+  <p class="note">Ibi bibikwa muri Firebase kuri <b>siteSettings</b>. Homepage yawe nayo igomba kuba yarahujwe n'iyi path kugira ngo impinduka zihite zigaragara ku bashyitsi.</p>
+  <label>Izina / umutwe wa Hero</label><input id="heroTitle" placeholder="Ikaze kuri RollywoodFilms">
+  <label>Agatwe gato ka Hero</label><input id="heroBadge" placeholder="FILIME YATORANYIJWE">
+  <label>Ibisobanuro bya Hero</label><textarea id="heroText" placeholder="Menya filime nshya..."></textarea>
+  <label>Hero background image URL</label><input id="heroImage" type="url" placeholder="https://..."><img id="heroPreview" class="preview" alt="Hero preview">
+  <label>Text ya button ya Hero</label><input id="heroButton" placeholder="Reba filime">
+  <label>Link ya button ya Hero</label><input id="heroLink" placeholder="#filime cyangwa https://...">
+  <hr>
+  <h3>Igice "Iziri kurebwa ubu"</h3>
+  <p class="note">Uzuza amakuru y'ibintu bitatu bigaragara ku ruhande rw'iburyo.</p>
+  <div class="grid">
+    <div><label>Izina 1</label><input id="now1Title"><label>Ifoto 1 URL</label><input id="now1Image" type="url"></div>
+    <div><label>Izina 2</label><input id="now2Title"><label>Ifoto 2 URL</label><input id="now2Image" type="url"></div>
+    <div><label>Izina 3</label><input id="now3Title"><label>Ifoto 3 URL</label><input id="now3Image" type="url"></div>
+  </div>
+  <hr>
+  <h3>Amakuru yo muri footer</h3>
+  <label>Ubusobanuro bwa RollywoodFilms</label><textarea id="footerText"></textarea>
+  <div class="grid">
+    <div><label>YouTube URL</label><input id="youtube" type="url"></div>
+    <div><label>Instagram URL</label><input id="instagram" type="url"></div>
+    <div><label>TikTok URL</label><input id="tiktok" type="url"></div>
+    <div><label>Email yo kwandikiraho</label><input id="contactEmail" type="email"></div>
+  </div>
+  <button class="full" id="saveSettingsBtn">SAVE HOMEPAGE SETTINGS</button>
+  <p id="settingsStatus" class="status"></p>
 </section>
 
 <section class="card section" id="movies">
-<h3 id="movieFormTitle">Kongeramo Filime cyangwa Series</h3>
-<input id="movieId" type="hidden">
-<label>Izina rya filime</label><input id="movieName" placeholder="Izina rya filime">
-<label>Description</label><textarea id="description" placeholder="Ibisobanuro bya filime"></textarea>
-<div class="grid">
-<div><label>Ubwoko</label><select id="type"><option value="movie">Filime</option><option value="series">Series</option></select></div>
-<div><label>Category</label><select id="category"><option>Action</option><option>Romance</option><option>Comedy</option><option>Adventure</option><option>Drama</option><option>Horror</option><option>History</option><option>Other</option></select></div>
-</div>
-<label>Umusobanuzi</label><select id="actorSelect"><option value="">Nta musobanuzi</option></select>
-<div class="grid">
-<div><label>Popular?</label><select id="popular"><option value="false">Oya</option><option value="true">Yego</option></select></div>
-<div><label>Featured / igaragare imbere?</label><select id="featured"><option value="false">Oya</option><option value="true">Yego</option></select></div>
-</div>
-<label>Poster Image URL</label><input id="posterURL" type="url" placeholder="https://..."><img id="posterPreview" class="preview" alt="Poster preview">
-<label>Watch link</label><input id="watch" type="url" placeholder="https://...">
-<label>Download link</label><input id="download" type="url" placeholder="https://...">
-<div class="grid"><button id="saveMovieBtn">SAVE MOVIE</button><button type="button" class="secondary" id="cancelMovieEdit">CLEAR / CANCEL EDIT</button></div>
-<p id="movieStatus" class="status"></p>
+  <h3 id="movieFormTitle">Kongeramo Filime cyangwa Series</h3>
+  <input id="movieId" type="hidden">
+  <label>Izina rya filime / Series</label><input id="movieName" placeholder="Izina rya filime cyangwa Series">
+  <label>Description</label><textarea id="description" placeholder="Ibisobanuro bya filime cyangwa Series"></textarea>
+  <div class="grid">
+    <div><label>Ubwoko</label><select id="type"><option value="movie">Filime</option><option value="series">Series</option></select></div>
+    <div><label>Category</label><select id="category"><option>Action</option><option>Romance</option><option>Comedy</option><option>Adventure</option><option>Drama</option><option>Horror</option><option>History</option><option>Other</option></select></div>
+  </div>
+  <label>Umusobanuzi</label><select id="actorSelect"><option value="">Nta musobanuzi</option></select>
+  <div class="grid">
+    <div><label>Popular?</label><select id="popular"><option value="false">Oya</option><option value="true">Yego</option></select></div>
+    <div><label>Featured / igaragare imbere?</label><select id="featured"><option value="false">Oya</option><option value="true">Yego</option></select></div>
+  </div>
+  <label>Poster Image URL</label><input id="posterURL" type="url" placeholder="https://..."><img id="posterPreview" class="preview" alt="Poster preview">
+  <label>Watch link</label><input id="watch" type="url" placeholder="https://...">
+  <label>Download link</label><input id="download" type="url" placeholder="https://...">
+  <div class="grid"><button id="saveMovieBtn">SAVE MOVIE</button><button type="button" class="secondary" id="cancelMovieEdit">CLEAR / CANCEL EDIT</button></div>
+  <p id="movieStatus" class="status"></p>
+</section>
+
+<!-- SEASONS AND EPISODES -->
+<section class="card section" id="seasons">
+  <h3>Gucunga Seasons na Episodes</h3>
+  <p class="note">Banza wongere Series muri "Filime / Series", hanyuma uyihitemo hano. Season na Episode bibikwa munsi ya Series wahisemo.</p>
+  <label>Hitamo Series</label>
+  <select id="seasonSeries"><option value="">Hitamo Series</option></select>
+
+  <hr>
+  <h3 id="seasonFormTitle">Kongeramo Season</h3>
+  <input type="hidden" id="seasonId">
+  <label>Numero ya Season</label><input id="seasonNumber" type="number" min="1" step="1" placeholder="Urugero: 1">
+  <label>Izina rya Season</label><input id="seasonName" placeholder="Season 1">
+  <div class="grid">
+    <button id="saveSeasonBtn">SAVE SEASON</button>
+    <button type="button" class="secondary" id="clearSeasonBtn">CLEAR</button>
+  </div>
+  <p id="seasonStatus" class="status"></p>
+
+  <hr>
+  <h3>Seasons zibitswe</h3>
+  <div id="seasonList">Banza uhitemo Series.</div>
+
+  <hr>
+  <h3 id="episodeFormTitle">Kongeramo Episode</h3>
+  <input type="hidden" id="episodeId">
+  <label>Hitamo Season</label><select id="episodeSeason"><option value="">Banza uhitemo Season</option></select>
+  <label>Numero ya Episode</label><input id="episodeNumber" type="number" min="1" step="1" placeholder="Urugero: 1">
+  <label>Izina rya Episode</label><input id="episodeName" placeholder="Episode 1">
+  <label>Description</label><textarea id="episodeDescription" placeholder="Ibisobanuro bya Episode"></textarea>
+  <label>Poster URL (ntabwo ari ngombwa)</label><input id="episodePoster" type="url" placeholder="https://...">
+  <label>Watch Link</label><input id="episodeWatch" type="url" placeholder="https://...">
+  <label>Download Link</label><input id="episodeDownload" type="url" placeholder="https://...">
+  <div class="grid">
+    <button id="saveEpisodeBtn">SAVE EPISODE</button>
+    <button type="button" class="secondary" id="clearEpisodeBtn">CLEAR</button>
+  </div>
+  <p id="episodeStatus" class="status"></p>
+
+  <hr>
+  <h3>Episodes zibitswe</h3>
+  <div id="episodeList">Hitamo Series na Season.</div>
 </section>
 
 <section class="card section" id="actors">
-<h3 id="actorFormTitle">Kongeramo Umusobanuzi</h3><input id="actorId" type="hidden">
-<label>Izina</label><input id="actorName" placeholder="Izina ry'umusobanuzi">
-<label>Actor Image URL</label><input id="actorURL" type="url" placeholder="https://..."><img id="actorPreview" class="preview" alt="Actor preview">
-<div class="grid"><button id="saveActorBtn">SAVE ACTOR</button><button type="button" class="secondary" id="cancelActorEdit">CLEAR / CANCEL EDIT</button></div>
-<p id="actorStatus" class="status"></p><hr><h3>Abasobanuzi bari kuri website</h3><div id="actorList">Turimo gushakisha...</div>
+  <h3 id="actorFormTitle">Kongeramo Umusobanuzi</h3>
+  <input id="actorId" type="hidden">
+  <label>Izina</label><input id="actorName" placeholder="Izina ry'umusobanuzi">
+  <label>Actor Image URL</label><input id="actorURL" type="url" placeholder="https://..."><img id="actorPreview" class="preview" alt="Actor preview">
+  <div class="grid"><button id="saveActorBtn">SAVE ACTOR</button><button type="button" class="secondary" id="cancelActorEdit">CLEAR / CANCEL EDIT</button></div>
+  <p id="actorStatus" class="status"></p>
+  <hr><h3>Abasobanuzi bari kuri website</h3><div id="actorList">Turimo gushakisha...</div>
 </section>
 
 <section class="card section" id="comments">
-<h3>Comments z'abarebye filime</h3>
-<label>Hitamo filime</label><select id="commentMovie"><option value="">Hitamo filime</option></select>
-<div id="commentsList" class="status">Hitamo filime urebe comments.</div>
+  <h3>Comments z'abarebye filime</h3>
+  <label>Hitamo filime</label><select id="commentMovie"><option value="">Hitamo filime</option></select>
+  <div id="commentsList" class="status">Hitamo filime urebe comments.</div>
 </section>
 
 <section class="card section" id="manage">
-<h3>Filime na Series zibitswe muri Firebase</h3><div id="savedMovies">Filime zirimo gushakishwa...</div>
+  <h3>Filime na Series zibitswe muri Firebase</h3><div id="savedMovies">Filime zirimo gushakishwa...</div>
 </section>
 </main>
 </div>
@@ -125,142 +191,643 @@ const firebaseConfig={
  apiKey:"AIzaSyAG37z5ZKSLiBsGFPz3zpqMqL9uxpdpKwI",
  authDomain:"rollywoodflims.firebaseapp.com",
  databaseURL:"https://rollywoodflims-default-rtdb.europe-west1.firebasedatabase.app",
- projectId:"rollywoodflims",storageBucket:"rollywoodflims.firebasestorage.app",
- messagingSenderId:"574130254762",appId:"1:574130254762:web:f97c69ffbcbdb77a1771d3",
+ projectId:"rollywoodflims",
+ storageBucket:"rollywoodflims.firebasestorage.app",
+ messagingSenderId:"574130254762",
+ appId:"1:574130254762:web:f97c69ffbcbdb77a1771d3",
  measurementId:"G-S2ZC1GQ6ZR"
 };
+
 const ADMIN_EMAIL="rollywoodmovies9@gmail.com";
 const ADMIN_UID="pEoT7ZP1YNa4Xn6Czu4CZpy9BgB3";
-const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app);
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+const auth=getAuth(app);
 const $=id=>document.getElementById(id);
+
 let moviesData={},actorsData={};
 
-window.showSection=id=>$(id).scrollIntoView({behavior:"smooth"});
-function validURL(v){try{const u=new URL(v);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}}
-function isAdmin(){const u=auth.currentUser;return !!u&&u.email?.toLowerCase()===ADMIN_EMAIL&&u.uid===ADMIN_UID&&u.emailVerified}
-function safeText(v){return String(v??"")}
+window.showSection=id=>{
+  const el=$(id);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+};
+
+function validURL(v){
+  try{
+    const u=new URL(v);
+    return u.protocol==="https:"||u.protocol==="http:";
+  }catch{return false}
+}
+function isAdmin(){
+  const u=auth.currentUser;
+  return !!u&&u.email?.toLowerCase()===ADMIN_EMAIL&&u.uid===ADMIN_UID&&u.emailVerified;
+}
 function setStatus(id,msg){$(id).textContent=msg}
-function imagePreview(inputId,imgId){$(inputId).addEventListener("input",()=>{const v=$(inputId).value.trim(),img=$(imgId);img.style.display="none";if(!validURL(v))return;img.onload=()=>img.style.display="block";img.onerror=()=>img.style.display="none";img.src=v})}
-imagePreview("heroImage","heroPreview");imagePreview("posterURL","posterPreview");imagePreview("actorURL","actorPreview");
+function imagePreview(inputId,imgId){
+  $(inputId).addEventListener("input",()=>{
+    const v=$(inputId).value.trim(),img=$(imgId);
+    img.style.display="none";
+    if(!validURL(v))return;
+    img.onload=()=>img.style.display="block";
+    img.onerror=()=>img.style.display="none";
+    img.src=v;
+  });
+}
+imagePreview("heroImage","heroPreview");
+imagePreview("posterURL","posterPreview");
+imagePreview("actorURL","actorPreview");
 
 $("loginBtn").onclick=async()=>{
- const email=$("email").value.trim().toLowerCase(),password=$("password").value;
- if(!email||!password){setStatus("loginStatus","Andika email na password.");return}
- try{$("loginBtn").disabled=true;setStatus("loginStatus","Turimo kugenzura...");
- const credential=await signInWithEmailAndPassword(auth,email,password);await credential.user.reload();
- if(email!==ADMIN_EMAIL||credential.user.uid!==ADMIN_UID){await signOut(auth);setStatus("loginStatus","Iyi account si Admin.");return}
- if(!credential.user.emailVerified){await sendEmailVerification(credential.user);await signOut(auth);setStatus("loginStatus","Twohereje verification email. Yemeze muri Gmail wongere winjire.");return}
- }catch(e){console.error(e);setStatus("loginStatus","Login yanze: "+e.code+" - "+e.message)}
- finally{$("loginBtn").disabled=false}
+  const email=$("email").value.trim().toLowerCase();
+  const password=$("password").value;
+  if(!email||!password)return setStatus("loginStatus","Andika email na password.");
+  try{
+    $("loginBtn").disabled=true;
+    setStatus("loginStatus","Turimo kugenzura...");
+    const credential=await signInWithEmailAndPassword(auth,email,password);
+    await credential.user.reload();
+    if(email!==ADMIN_EMAIL||credential.user.uid!==ADMIN_UID){
+      await signOut(auth);
+      setStatus("loginStatus","Iyi account si Admin.");
+      return;
+    }
+    if(!credential.user.emailVerified){
+      await sendEmailVerification(credential.user);
+      await signOut(auth);
+      setStatus("loginStatus","Twohereje verification email. Yemeze muri Gmail wongere winjire.");
+      return;
+    }
+  }catch(e){
+    console.error(e);
+    setStatus("loginStatus","Login yanze: "+e.code+" - "+e.message);
+  }finally{$("loginBtn").disabled=false}
 };
+
 onAuthStateChanged(auth,user=>{
- const ok=user&&user.email?.toLowerCase()===ADMIN_EMAIL&&user.uid===ADMIN_UID&&user.emailVerified;
- $("loginBox").classList.toggle("hidden",!!ok);$("dashboard").classList.toggle("hidden",!ok);
+  const ok=!!user&&user.email?.toLowerCase()===ADMIN_EMAIL&&user.uid===ADMIN_UID&&user.emailVerified;
+  $("loginBox").classList.toggle("hidden",ok);
+  $("dashboard").classList.toggle("hidden",!ok);
 });
 $("logoutBtn").onclick=()=>signOut(auth);
 
-function resetMovie(){["movieId","movieName","description","posterURL","watch","download"].forEach(id=>$(id).value="");$("type").value="movie";$("popular").value="false";$("featured").value="false";$("actorSelect").value="";$("posterPreview").style.display="none";$("movieFormTitle").textContent="Kongeramo Filime cyangwa Series"}
+function resetMovie(){
+  ["movieId","movieName","description","posterURL","watch","download"].forEach(id=>$(id).value="");
+  $("type").value="movie";
+  $("category").value="Action";
+  $("popular").value="false";
+  $("featured").value="false";
+  $("actorSelect").value="";
+  $("posterPreview").style.display="none";
+  $("movieFormTitle").textContent="Kongeramo Filime cyangwa Series";
+}
 $("cancelMovieEdit").onclick=resetMovie;
-function resetActor(){["actorId","actorName","actorURL"].forEach(id=>$(id).value="");$("actorPreview").style.display="none";$("actorFormTitle").textContent="Kongeramo Umusobanuzi"}
+
+function resetActor(){
+  ["actorId","actorName","actorURL"].forEach(id=>$(id).value="");
+  $("actorPreview").style.display="none";
+  $("actorFormTitle").textContent="Kongeramo Umusobanuzi";
+}
 $("cancelActorEdit").onclick=resetActor;
 
+/* ACTORS */
 onValue(ref(db,"actors"),snap=>{
- actorsData=snap.val()||{};
- const select=$("actorSelect");select.innerHTML='<option value="">Nta musobanuzi</option>';
- const list=$("actorList");list.innerHTML="";
- Object.entries(actorsData).forEach(([id,a])=>{
-  const opt=document.createElement("option");opt.value=id;opt.textContent=a.name||"Umusobanuzi";select.appendChild(opt);
-  const item=document.createElement("div");item.className="item";
-  const img=document.createElement("img");img.src=a.photo||"https://placehold.co/100x100";img.alt=a.name||"";
-  const info=document.createElement("div");info.className="info";const title=document.createElement("strong");title.textContent=a.name||"Umusobanuzi";info.append(title);
-  const actions=document.createElement("div");actions.className="actions";
-  const edit=document.createElement("button");edit.className="small secondary";edit.textContent="EDIT";edit.onclick=()=>{ $("actorId").value=id;$("actorName").value=a.name||"";$("actorURL").value=a.photo||"";$("actorFormTitle").textContent="Hindura umusobanuzi";if(validURL(a.photo||"")){$("actorPreview").src=a.photo;$("actorPreview").style.display="block"}showSection("actors")};
-  const del=document.createElement("button");del.className="small danger";del.textContent="SIBA";del.onclick=async()=>{if(!isAdmin())return alert("Banza winjire nka Admin.");if(confirm("Gusiba umusobanuzi "+(a.name||"")+"?"))try{await remove(ref(db,"actors/"+id))}catch(e){alert(e.message)}};
-  actions.append(edit,del);item.append(img,info,actions);list.append(item);
- });
- if(!Object.keys(actorsData).length)list.textContent="Nta basobanuzi barashyirwamo.";
+  actorsData=snap.val()||{};
+  const select=$("actorSelect");
+  select.innerHTML='<option value="">Nta musobanuzi</option>';
+  const list=$("actorList");
+  list.innerHTML="";
+
+  Object.entries(actorsData).forEach(([id,a])=>{
+    const opt=document.createElement("option");
+    opt.value=id;
+    opt.textContent=a.name||"Umusobanuzi";
+    select.appendChild(opt);
+
+    const item=document.createElement("div");
+    item.className="item";
+    const img=document.createElement("img");
+    img.src=a.photo||"https://placehold.co/100x100";
+    img.alt=a.name||"";
+    const info=document.createElement("div");
+    info.className="info";
+    const title=document.createElement("strong");
+    title.textContent=a.name||"Umusobanuzi";
+    info.append(title);
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+    const edit=document.createElement("button");
+    edit.className="small secondary";
+    edit.textContent="EDIT";
+    edit.onclick=()=>{
+      $("actorId").value=id;
+      $("actorName").value=a.name||"";
+      $("actorURL").value=a.photo||"";
+      $("actorFormTitle").textContent="Hindura umusobanuzi";
+      if(validURL(a.photo||"")){
+        $("actorPreview").src=a.photo;
+        $("actorPreview").style.display="block";
+      }
+      showSection("actors");
+    };
+
+    const del=document.createElement("button");
+    del.className="small danger";
+    del.textContent="SIBA";
+    del.onclick=async()=>{
+      if(!isAdmin())return alert("Banza winjire nka Admin.");
+      if(confirm("Gusiba umusobanuzi "+(a.name||"")+"?")){
+        try{await remove(ref(db,"actors/"+id))}
+        catch(e){alert(e.message)}
+      }
+    };
+    actions.append(edit,del);
+    item.append(img,info,actions);
+    list.append(item);
+  });
+  if(!Object.keys(actorsData).length)list.textContent="Nta basobanuzi barashyirwamo.";
 },e=>setStatus("actorStatus","Firebase error: "+e.message));
 
 $("saveActorBtn").onclick=async()=>{
- if(!isAdmin())return setStatus("actorStatus","Banza winjire nka Admin.");
- const id=$("actorId").value,name=$("actorName").value.trim(),photo=$("actorURL").value.trim();
- if(!name||!validURL(photo))return setStatus("actorStatus","Andika izina na Image URL nyayo.");
- try{$("saveActorBtn").disabled=true;setStatus("actorStatus","Turimo kubika...");
- const data={name,photo,updatedAt:Date.now()};
- if(id)await update(ref(db,"actors/"+id),data);else{const r=push(ref(db,"actors"));await set(r,{...data,createdAt:Date.now()})}
- resetActor();setStatus("actorStatus","Umusobanuzi yabitswe neza.");
- }catch(e){setStatus("actorStatus","Firebase error: "+e.code+" "+e.message)}finally{$("saveActorBtn").disabled=false}
+  if(!isAdmin())return setStatus("actorStatus","Banza winjire nka Admin.");
+  const id=$("actorId").value;
+  const name=$("actorName").value.trim();
+  const photo=$("actorURL").value.trim();
+  if(!name||!validURL(photo))return setStatus("actorStatus","Andika izina na Image URL nyayo.");
+  try{
+    $("saveActorBtn").disabled=true;
+    setStatus("actorStatus","Turimo kubika...");
+    const data={name,photo,updatedAt:Date.now()};
+    if(id)await update(ref(db,"actors/"+id),data);
+    else{
+      const r=push(ref(db,"actors"));
+      await set(r,{...data,createdAt:Date.now()});
+    }
+    resetActor();
+    setStatus("actorStatus","Umusobanuzi yabitswe neza.");
+  }catch(e){
+    setStatus("actorStatus","Firebase error: "+e.code+" "+e.message);
+  }finally{$("saveActorBtn").disabled=false}
 };
 
+/* MOVIES AND SERIES */
 onValue(ref(db,"movies"),snap=>{
- moviesData=snap.val()||{};
- const list=$("savedMovies"),select=$("commentMovie");
- list.innerHTML="";select.innerHTML='<option value="">Hitamo filime</option>';
- Object.entries(moviesData).forEach(([id,m])=>{
-  const opt=document.createElement("option");opt.value=id;opt.textContent=m.name||"Filime";select.append(opt);
-  const item=document.createElement("div");item.className="item";
-  const img=document.createElement("img");img.src=m.poster||"https://placehold.co/100x140";img.alt=m.name||"";
-  const info=document.createElement("div");info.className="info";const title=document.createElement("strong");title.textContent=m.name||"Filime";
-  const meta=document.createElement("p");meta.textContent=(m.type==="series"?"Series":"Filime")+" • "+(m.category||"Other")+(m.popular?" • Popular":"");
-  info.append(title,meta);
-  const actions=document.createElement("div");actions.className="actions";
-  const edit=document.createElement("button");edit.className="small secondary";edit.textContent="EDIT";edit.onclick=()=>editMovie(id,m);
-  const del=document.createElement("button");del.className="small danger";del.textContent="SIBA";del.onclick=async()=>{if(!isAdmin())return alert("Banza winjire nka Admin.");if(confirm("Urashaka gusiba "+(m.name||"iyi filime")+"?"))try{await remove(ref(db,"movies/"+id))}catch(e){alert(e.message)}};
-  actions.append(edit,del);item.append(img,info,actions);list.append(item);
- });
- if(!Object.keys(moviesData).length)list.textContent="Nta filime zirabikwa.";
+  moviesData=snap.val()||{};
+  refreshSeriesOptions();
+
+  const list=$("savedMovies");
+  const select=$("commentMovie");
+  list.innerHTML="";
+  select.innerHTML='<option value="">Hitamo filime</option>';
+
+  Object.entries(moviesData).forEach(([id,m])=>{
+    const opt=document.createElement("option");
+    opt.value=id;
+    opt.textContent=m.name||"Filime";
+    select.append(opt);
+
+    const item=document.createElement("div");
+    item.className="item";
+    const img=document.createElement("img");
+    img.src=m.poster||"https://placehold.co/100x140";
+    img.alt=m.name||"";
+    const info=document.createElement("div");
+    info.className="info";
+    const title=document.createElement("strong");
+    title.textContent=m.name||"Filime";
+    const meta=document.createElement("p");
+    meta.textContent=(m.type==="series"?"Series":"Filime")+" • "+(m.category||"Other")+(m.popular?" • Popular":"");
+    info.append(title,meta);
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+    const edit=document.createElement("button");
+    edit.className="small secondary";
+    edit.textContent="EDIT";
+    edit.onclick=()=>editMovie(id,m);
+
+    const del=document.createElement("button");
+    del.className="small danger";
+    del.textContent="SIBA";
+    del.onclick=async()=>{
+      if(!isAdmin())return alert("Banza winjire nka Admin.");
+      if(confirm("Urashaka gusiba "+(m.name||"iyi filime")+"? Ibi binasiba Seasons na Episodes zayo.")){
+        try{await remove(ref(db,"movies/"+id))}
+        catch(e){alert(e.message)}
+      }
+    };
+    actions.append(edit,del);
+    item.append(img,info,actions);
+    list.append(item);
+  });
+  if(!Object.keys(moviesData).length)list.textContent="Nta filime zirabikwa.";
 },e=>setStatus("movieStatus","Firebase error: "+e.message));
 
 function editMovie(id,m){
- $("movieId").value=id;$("movieName").value=m.name||"";$("description").value=m.description||"";
- $("posterURL").value=m.poster||"";$("watch").value=m.watch||"";$("download").value=m.download||"";
- $("type").value=m.type||"movie";$("category").value=m.category||"Other";
- $("actorSelect").value=m.actorId||"";$("popular").value=String(!!m.popular);$("featured").value=String(!!m.featured);
- $("movieFormTitle").textContent="Hindura: "+(m.name||"Filime");
- if(validURL(m.poster||"")){$("posterPreview").src=m.poster;$("posterPreview").style.display="block"}else $("posterPreview").style.display="none";
- showSection("movies");
+  $("movieId").value=id;
+  $("movieName").value=m.name||"";
+  $("description").value=m.description||"";
+  $("posterURL").value=m.poster||"";
+  $("watch").value=m.watch||"";
+  $("download").value=m.download||"";
+  $("type").value=m.type||"movie";
+  $("category").value=m.category||"Other";
+  $("actorSelect").value=m.actorId||"";
+  $("popular").value=String(!!m.popular);
+  $("featured").value=String(!!m.featured);
+  $("movieFormTitle").textContent="Hindura: "+(m.name||"Filime");
+  if(validURL(m.poster||"")){
+    $("posterPreview").src=m.poster;
+    $("posterPreview").style.display="block";
+  }else $("posterPreview").style.display="none";
+  showSection("movies");
 }
+
 $("saveMovieBtn").onclick=async()=>{
- if(!isAdmin())return setStatus("movieStatus","Banza winjire nka Admin.");
- const id=$("movieId").value,name=$("movieName").value.trim(),description=$("description").value.trim(),poster=$("posterURL").value.trim(),watch=$("watch").value.trim(),download=$("download").value.trim();
- const actorId=$("actorSelect").value,actorName=actorId?($("actorSelect").selectedOptions[0]?.textContent||""):"";
- if(!name||!description||!validURL(poster))return setStatus("movieStatus","Uzuza izina, description na Poster URL nyayo.");
- if((watch&&!validURL(watch))||(download&&!validURL(download)))return setStatus("movieStatus","Watch cyangwa Download link si URL nyayo.");
- try{$("saveMovieBtn").disabled=true;setStatus("movieStatus","Turimo kubika...");
- const data={name,description,poster,watch,download,type:$("type").value,category:$("category").value,actorId,actorName,popular:$("popular").value==="true",featured:$("featured").value==="true",updatedAt:Date.now()};
- if(id)await update(ref(db,"movies/"+id),data);else{const r=push(ref(db,"movies"));await set(r,{...data,createdAt:Date.now()})}
- resetMovie();setStatus("movieStatus","Filime yabitswe neza. Homepage izahita ivugururwa aho ihujwe na Firebase.");
- }catch(e){setStatus("movieStatus","Firebase error: "+e.code+" "+e.message)}finally{$("saveMovieBtn").disabled=false}
+  if(!isAdmin())return setStatus("movieStatus","Banza winjire nka Admin.");
+  const id=$("movieId").value;
+  const name=$("movieName").value.trim();
+  const description=$("description").value.trim();
+  const poster=$("posterURL").value.trim();
+  const watch=$("watch").value.trim();
+  const download=$("download").value.trim();
+  const actorId=$("actorSelect").value;
+  const actorName=actorId?($("actorSelect").selectedOptions[0]?.textContent||""):"";
+
+  if(!name||!description||!validURL(poster))return setStatus("movieStatus","Uzuza izina, description na Poster URL nyayo.");
+  if((watch&&!validURL(watch))||(download&&!validURL(download)))return setStatus("movieStatus","Watch cyangwa Download link si URL nyayo.");
+
+  try{
+    $("saveMovieBtn").disabled=true;
+    setStatus("movieStatus","Turimo kubika...");
+    const data={
+      name,description,poster,watch,download,
+      type:$("type").value,
+      category:$("category").value,
+      actorId,actorName,
+      popular:$("popular").value==="true",
+      featured:$("featured").value==="true",
+      updatedAt:Date.now()
+    };
+    if(id)await update(ref(db,"movies/"+id),data);
+    else{
+      const r=push(ref(db,"movies"));
+      await set(r,{...data,createdAt:Date.now()});
+    }
+    resetMovie();
+    setStatus("movieStatus","Byabitswe neza. Homepage izahita ivugururwa aho ihujwe na Firebase.");
+  }catch(e){
+    setStatus("movieStatus","Firebase error: "+e.code+" "+e.message);
+  }finally{$("saveMovieBtn").disabled=false}
 };
 
-const settingsFields=["heroTitle","heroBadge","heroText","heroImage","heroButton","heroLink","now1Title","now1Image","now2Title","now2Image","now3Title","now3Image","footerText","youtube","instagram","tiktok","contactEmail"];
-function loadSettings(data={}){settingsFields.forEach(k=>$(k).value=data[k]||"");if(validURL(data.heroImage||"")){$("heroPreview").src=data.heroImage;$("heroPreview").style.display="block"}}
-onValue(ref(db,"siteSettings"),snap=>loadSettings(snap.val()||{}),e=>setStatus("settingsStatus","Ntibyashobotse gusoma settings: "+e.message));
-$("saveSettingsBtn").onclick=async()=>{
- if(!isAdmin())return setStatus("settingsStatus","Banza winjire nka Admin.");
- const data={updatedAt:Date.now()};
- for(const k of settingsFields)data[k]=$(k).value.trim();
- for(const k of ["heroImage","now1Image","now2Image","now3Image","youtube","instagram","tiktok"])if(data[k]&&!validURL(data[k]))return setStatus("settingsStatus","URL itari yo: "+k);
- if(data.contactEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contactEmail))return setStatus("settingsStatus","Email ntabwo imeze neza.");
- try{$("saveSettingsBtn").disabled=true;await set(ref(db,"siteSettings"),data);setStatus("settingsStatus","Homepage settings zibitswe muri Firebase neza.");}
- catch(e){setStatus("settingsStatus","Firebase error: "+e.code+" "+e.message)}finally{$("saveSettingsBtn").disabled=false}
-};
+/* SEASONS AND EPISODES */
+function refreshSeriesOptions(){
+  const select=$("seasonSeries");
+  const current=select.value;
+  select.innerHTML='<option value="">Hitamo Series</option>';
 
-$("commentMovie").onchange=async()=>{
- const movieId=$("commentMovie").value,list=$("commentsList");list.innerHTML="";
- if(!movieId){list.textContent="Hitamo filime.";return}
- try{
-  const snap=await get(ref(db,"movies/"+movieId+"/comments"));
-  if(!snap.exists()){list.textContent="Nta comments ziraboneka.";return}
-  snap.forEach(child=>{
-   const c=child.val()||{},id=child.key,item=document.createElement("div");item.className="item";
-   const info=document.createElement("div");info.className="info";const author=document.createElement("strong");author.textContent=c.name||c.username||"Anonymous";
-   const msg=document.createElement("p");msg.textContent=c.text||c.comment||"";info.append(author,msg);
-   const del=document.createElement("button");del.className="small danger";del.textContent="SIBA COMMENT";
-   del.onclick=async()=>{if(!isAdmin())return alert("Banza winjire nka Admin.");if(confirm("Urashaka gusiba iyi comment?"))try{await remove(ref(db,"movies/"+movieId+"/comments/"+id));$("commentMovie").dispatchEvent(new Event("change"))}catch(e){alert(e.message)}};
-   item.append(info,del);list.append(item);
+  Object.entries(moviesData).forEach(([id,m])=>{
+    if(m.type!=="series")return;
+    const option=document.createElement("option");
+    option.value=id;
+    option.textContent=m.name||"Series";
+    select.appendChild(option);
   });
- }catch(e){list.textContent="Comments error: "+e.message}
+
+  if(current&&moviesData[current]?.type==="series"){
+    select.value=current;
+  }else{
+    $("seasonList").textContent="Hitamo Series.";
+    $("episodeSeason").innerHTML='<option value="">Banza uhitemo Season</option>';
+    $("episodeList").textContent="Hitamo Series na Season.";
+  }
+}
+
+function clearSeason(){
+  $("seasonId").value="";
+  $("seasonNumber").value="";
+  $("seasonName").value="";
+  $("seasonFormTitle").textContent="Kongeramo Season";
+  $("saveSeasonBtn").textContent="SAVE SEASON";
+}
+function clearEpisode(){
+  $("episodeId").value="";
+  $("episodeNumber").value="";
+  $("episodeName").value="";
+  $("episodeDescription").value="";
+  $("episodePoster").value="";
+  $("episodeWatch").value="";
+  $("episodeDownload").value="";
+  $("episodeFormTitle").textContent="Kongeramo Episode";
+  $("saveEpisodeBtn").textContent="SAVE EPISODE";
+}
+$("clearSeasonBtn").onclick=clearSeason;
+$("clearEpisodeBtn").onclick=clearEpisode;
+
+$("seasonSeries").onchange=async()=>{
+  clearSeason();
+  clearEpisode();
+  await loadSeasons();
+};
+
+async function loadSeasons(){
+  const seriesId=$("seasonSeries").value;
+  const seasonSelect=$("episodeSeason");
+  const list=$("seasonList");
+  seasonSelect.innerHTML='<option value="">Hitamo Season</option>';
+  $("episodeList").textContent="Hitamo Season.";
+  list.innerHTML="";
+
+  if(!seriesId){
+    list.textContent="Hitamo Series.";
+    return;
+  }
+
+  try{
+    const snap=await get(ref(db,"movies/"+seriesId+"/seasons"));
+    if(!snap.exists()){
+      list.textContent="Nta Season irashyirwamo.";
+      return;
+    }
+
+    const seasons=snap.val()||{};
+    Object.entries(seasons).forEach(([id,s])=>{
+      const option=document.createElement("option");
+      option.value=id;
+      option.textContent=s.name||("Season "+s.number);
+      seasonSelect.appendChild(option);
+
+      const item=document.createElement("div");
+      item.className="item";
+      const info=document.createElement("div");
+      info.className="info";
+      const title=document.createElement("strong");
+      title.textContent=s.name||("Season "+s.number);
+      const meta=document.createElement("p");
+      meta.textContent="Season "+(s.number||"");
+      info.append(title,meta);
+
+      const actions=document.createElement("div");
+      actions.className="actions";
+      const edit=document.createElement("button");
+      edit.className="small secondary";
+      edit.textContent="EDIT";
+      edit.onclick=()=>{
+        $("seasonId").value=id;
+        $("seasonNumber").value=s.number||"";
+        $("seasonName").value=s.name||"";
+        $("seasonFormTitle").textContent="Hindura Season";
+        $("saveSeasonBtn").textContent="UPDATE SEASON";
+        showSection("seasons");
+      };
+
+      const del=document.createElement("button");
+      del.className="small danger";
+      del.textContent="SIBA";
+      del.onclick=async()=>{
+        if(!isAdmin())return alert("Banza winjire nka Admin.");
+        if(confirm("Gusiba iyi Season n'ama Episodes yayo?")){
+          try{
+            await remove(ref(db,"movies/"+seriesId+"/seasons/"+id));
+            await loadSeasons();
+          }catch(e){alert("Firebase error: "+e.message)}
+        }
+      };
+      actions.append(edit,del);
+      item.append(info,actions);
+      list.appendChild(item);
+    });
+  }catch(e){
+    list.textContent="Firebase error: "+e.message;
+  }
+}
+
+$("saveSeasonBtn").onclick=async()=>{
+  if(!isAdmin())return setStatus("seasonStatus","Banza winjire nka Admin.");
+  const seriesId=$("seasonSeries").value;
+  const id=$("seasonId").value;
+  const number=Number($("seasonNumber").value);
+  const name=$("seasonName").value.trim();
+
+  if(!seriesId)return setStatus("seasonStatus","Banza uhitemo Series.");
+  if(!Number.isInteger(number)||number<1)return setStatus("seasonStatus","Andika numero ya Season.");
+  if(!name)return setStatus("seasonStatus","Andika izina rya Season.");
+
+  try{
+    $("saveSeasonBtn").disabled=true;
+    setStatus("seasonStatus","Turimo kubika Season...");
+    const data={number,name,updatedAt:Date.now()};
+    if(id){
+      await update(ref(db,"movies/"+seriesId+"/seasons/"+id),data);
+    }else{
+      const newRef=push(ref(db,"movies/"+seriesId+"/seasons"));
+      await set(newRef,{...data,createdAt:Date.now()});
+    }
+    clearSeason();
+    await loadSeasons();
+    setStatus("seasonStatus","Season yabitswe neza.");
+  }catch(e){
+    setStatus("seasonStatus","Firebase error: "+e.code+" "+e.message);
+  }finally{$("saveSeasonBtn").disabled=false}
+};
+
+$("episodeSeason").onchange=async()=>{
+  clearEpisode();
+  await loadEpisodes();
+};
+
+async function loadEpisodes(){
+  const seriesId=$("seasonSeries").value;
+  const seasonId=$("episodeSeason").value;
+  const list=$("episodeList");
+  list.innerHTML="";
+
+  if(!seriesId||!seasonId){
+    list.textContent="Hitamo Series na Season.";
+    return;
+  }
+
+  try{
+    const snap=await get(ref(db,"movies/"+seriesId+"/seasons/"+seasonId+"/episodes"));
+    if(!snap.exists()){
+      list.textContent="Nta Episode irashyirwamo.";
+      return;
+    }
+
+    Object.entries(snap.val()||{}).forEach(([id,e])=>{
+      const item=document.createElement("div");
+      item.className="item";
+      if(e.poster&&validURL(e.poster)){
+        const img=document.createElement("img");
+        img.src=e.poster;
+        img.alt=e.name||"Episode";
+        item.appendChild(img);
+      }
+
+      const info=document.createElement("div");
+      info.className="info";
+      const title=document.createElement("strong");
+      title.textContent=e.name||("Episode "+e.number);
+      const meta=document.createElement("p");
+      meta.textContent="Episode "+(e.number||"");
+      info.append(title,meta);
+
+      const actions=document.createElement("div");
+      actions.className="actions";
+      const edit=document.createElement("button");
+      edit.className="small secondary";
+      edit.textContent="EDIT";
+      edit.onclick=()=>{
+        $("episodeId").value=id;
+        $("episodeNumber").value=e.number||"";
+        $("episodeName").value=e.name||"";
+        $("episodeDescription").value=e.description||"";
+        $("episodePoster").value=e.poster||"";
+        $("episodeWatch").value=e.watch||"";
+        $("episodeDownload").value=e.download||"";
+        $("episodeFormTitle").textContent="Hindura Episode";
+        $("saveEpisodeBtn").textContent="UPDATE EPISODE";
+        showSection("seasons");
+      };
+
+      const del=document.createElement("button");
+      del.className="small danger";
+      del.textContent="SIBA";
+      del.onclick=async()=>{
+        if(!isAdmin())return alert("Banza winjire nka Admin.");
+        if(confirm("Urashaka gusiba iyi Episode?")){
+          try{
+            await remove(ref(db,"movies/"+seriesId+"/seasons/"+seasonId+"/episodes/"+id));
+            await loadEpisodes();
+          }catch(e){alert("Firebase error: "+e.message)}
+        }
+      };
+      actions.append(edit,del);
+      item.append(info,actions);
+      list.appendChild(item);
+    });
+  }catch(e){
+    list.textContent="Firebase error: "+e.message;
+  }
+}
+
+$("saveEpisodeBtn").onclick=async()=>{
+  if(!isAdmin())return setStatus("episodeStatus","Banza winjire nka Admin.");
+  const seriesId=$("seasonSeries").value;
+  const seasonId=$("episodeSeason").value;
+  const id=$("episodeId").value;
+  const number=Number($("episodeNumber").value);
+  const name=$("episodeName").value.trim();
+  const description=$("episodeDescription").value.trim();
+  const poster=$("episodePoster").value.trim();
+  const watch=$("episodeWatch").value.trim();
+  const download=$("episodeDownload").value.trim();
+
+  if(!seriesId||!seasonId)return setStatus("episodeStatus","Hitamo Series na Season.");
+  if(!Number.isInteger(number)||number<1||!name)return setStatus("episodeStatus","Andika numero n'izina rya Episode.");
+  if(poster&&!validURL(poster))return setStatus("episodeStatus","Poster URL si yo.");
+  if(watch&&!validURL(watch))return setStatus("episodeStatus","Watch URL si yo.");
+  if(download&&!validURL(download))return setStatus("episodeStatus","Download URL si yo.");
+
+  try{
+    $("saveEpisodeBtn").disabled=true;
+    setStatus("episodeStatus","Turimo kubika Episode...");
+    const data={number,name,description,poster,watch,download,updatedAt:Date.now()};
+    const path="movies/"+seriesId+"/seasons/"+seasonId+"/episodes/";
+    if(id)await update(ref(db,path+id),data);
+    else{
+      const newRef=push(ref(db,path));
+      await set(newRef,{...data,createdAt:Date.now()});
+    }
+    clearEpisode();
+    await loadEpisodes();
+    setStatus("episodeStatus","Episode yabitswe neza.");
+  }catch(e){
+    setStatus("episodeStatus","Firebase error: "+e.code+" "+e.message);
+  }finally{$("saveEpisodeBtn").disabled=false}
+};
+
+/* HOMEPAGE SETTINGS */
+const settingsFields=[
+  "heroTitle","heroBadge","heroText","heroImage","heroButton","heroLink",
+  "now1Title","now1Image","now2Title","now2Image","now3Title","now3Image",
+  "footerText","youtube","instagram","tiktok","contactEmail"
+];
+function loadSettings(data={}){
+  settingsFields.forEach(k=>$(k).value=data[k]||"");
+  if(validURL(data.heroImage||"")){
+    $("heroPreview").src=data.heroImage;
+    $("heroPreview").style.display="block";
+  }else $("heroPreview").style.display="none";
+}
+onValue(ref(db,"siteSettings"),snap=>loadSettings(snap.val()||{}),e=>setStatus("settingsStatus","Ntibyashobotse gusoma settings: "+e.message));
+
+$("saveSettingsBtn").onclick=async()=>{
+  if(!isAdmin())return setStatus("settingsStatus","Banza winjire nka Admin.");
+  const data={updatedAt:Date.now()};
+  for(const k of settingsFields)data[k]=$(k).value.trim();
+
+  for(const k of ["heroImage","now1Image","now2Image","now3Image","youtube","instagram","tiktok"]){
+    if(data[k]&&!validURL(data[k]))return setStatus("settingsStatus","URL itari yo: "+k);
+  }
+  if(data.contactEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contactEmail)){
+    return setStatus("settingsStatus","Email ntabwo imeze neza.");
+  }
+
+  try{
+    $("saveSettingsBtn").disabled=true;
+    await set(ref(db,"siteSettings"),data);
+    setStatus("settingsStatus","Homepage settings zibitswe muri Firebase neza.");
+  }catch(e){
+    setStatus("settingsStatus","Firebase error: "+e.code+" "+e.message);
+  }finally{$("saveSettingsBtn").disabled=false}
+};
+
+/* COMMENTS */
+$("commentMovie").onchange=async()=>{
+  const movieId=$("commentMovie").value;
+  const list=$("commentsList");
+  list.innerHTML="";
+  if(!movieId){list.textContent="Hitamo filime.";return}
+
+  try{
+    const snap=await get(ref(db,"movies/"+movieId+"/comments"));
+    if(!snap.exists()){
+      list.textContent="Nta comments ziraboneka.";
+      return;
+    }
+    snap.forEach(child=>{
+      const c=child.val()||{};
+      const id=child.key;
+      const item=document.createElement("div");
+      item.className="item";
+      const info=document.createElement("div");
+      info.className="info";
+      const author=document.createElement("strong");
+      author.textContent=c.name||c.username||"Anonymous";
+      const msg=document.createElement("p");
+      msg.textContent=c.text||c.comment||"";
+      info.append(author,msg);
+
+      const del=document.createElement("button");
+      del.className="small danger";
+      del.textContent="SIBA COMMENT";
+      del.onclick=async()=>{
+        if(!isAdmin())return alert("Banza winjire nka Admin.");
+        if(confirm("Urashaka gusiba iyi comment?")){
+          try{
+            await remove(ref(db,"movies/"+movieId+"/comments/"+id));
+            $("commentMovie").dispatchEvent(new Event("change"));
+          }catch(e){alert(e.message)}
+        }
+      };
+      item.append(info,del);
+      list.append(item);
+    });
+  }catch(e){
+    list.textContent="Comments error: "+e.message;
+  }
 };
 </script>
 </body>
