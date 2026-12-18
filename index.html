@@ -6,77 +6,83 @@
 <title>RollywoodFilms</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#09090c;color:white;font-family:Arial,sans-serif}
-a{text-decoration:none;color:inherit}button{cursor:pointer}
+:root{--bg:#09090c;--panel:#18181e;--line:#2b2b33;--red:#ed344b;--muted:#999}
+body{background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}button{cursor:pointer;font:inherit}
 .container{max-width:1400px;margin:auto;padding:0 4%}
-header{height:75px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242429;position:sticky;top:0;background:#09090c;z-index:50}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242429;position:sticky;top:0;background:#09090c;z-index:50;padding:0 4%}
 .logo{font-size:23px;font-weight:bold;color:#f33d53}.logo span{color:white}
-nav{display:flex;gap:27px}nav a{font-size:13px;color:#ccc}
+nav{display:flex;gap:24px}nav a{font-size:13px;color:#ccc}
 .search{display:flex;align-items:center;position:relative}
-.search input{width:200px;background:#17171c;border:1px solid #333;border-radius:25px;padding:12px;color:white;outline:none}
-.search input:focus{border-color:#ed344b}
-.search button{background:#e72d44;border:0;color:white;padding:12px 17px;border-radius:10px;margin-left:5px}
-.search-box{position:absolute;top:calc(100% + 8px);left:0;width:calc(100% - 48px);min-width:200px;background:#17171c;border:1px solid #38383f;border-radius:10px;z-index:200;max-height:300px;overflow-y:auto;box-shadow:0 8px 25px #0009}
-.search-box[hidden]{display:none}
-.search-result{padding:11px 12px;color:white;font-size:13px;cursor:pointer;border-bottom:1px solid #333}
-.search-result:last-child{border-bottom:0}
-.search-result:hover,.search-result:focus{background:#292930;outline:none}
-.search-empty{padding:12px;color:#ff8794;font-size:13px}
+.search input{width:190px;background:#17171c;border:1px solid #333;border-radius:25px;padding:12px;color:white;outline:none}
+.search button{background:var(--red);border:0;color:white;padding:12px 16px;border-radius:10px;margin-left:5px}
+.search-box{position:absolute;top:calc(100% + 8px);left:0;width:calc(100% - 45px);min-width:190px;background:#17171c;border:1px solid #38383f;border-radius:10px;z-index:200;max-height:300px;overflow:auto}
+.search-box[hidden]{display:none}.search-result,.search-empty{padding:12px;border-bottom:1px solid #333;font-size:13px}.search-result{cursor:pointer}.search-result:hover{background:#292930}.search-empty{color:#ff8794}
 .hero{margin-top:25px;display:grid;grid-template-columns:2.3fr 1fr;gap:20px}
-.feature{min-height:320px;border-radius:18px;background:linear-gradient(90deg,#000 5%,#0004),url('https://images.unsplash.com/photo-1536440136628-849c177e76a1') center/cover;display:flex;align-items:end;padding:30px}
-.feature small{color:#e8c45d}.feature h1{font-size:36px;margin:12px 0}.feature p{color:#ddd;font-size:14px;line-height:1.6}
-.watch{display:inline-block;background:#ed344b;color:white;padding:13px 23px;border-radius:8px;margin-top:10px;font-weight:bold}
-.now h3{margin-bottom:18px}.now-item{display:flex;gap:12px;margin-bottom:15px;align-items:center}.now-item img{width:95px;height:60px;object-fit:cover;border-radius:8px}.now-item p{font-size:13px;color:#ddd}
-.heading{display:flex;justify-content:space-between;align-items:center;margin:38px 0 20px}.heading h2{font-size:21px}
-.heading h2:before{content:"";display:inline-block;width:5px;height:27px;background:#ed344b;margin-right:10px;vertical-align:middle;border-radius:5px}
-.people{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:5px 0 15px}
-.person{flex:0 0 105px;text-align:center;background:transparent;border:0;color:white;padding:0;cursor:pointer}
-.person img{width:95px;height:95px;border-radius:50%;object-fit:cover;border:2px solid #27272d;background:#242429}
-.person h4{font-size:13px;margin-top:9px;color:#ddd}
-.person.active img{border:3px solid #ed344b;box-shadow:0 0 0 3px #ed344b33}
-.genres{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
-.genres button{flex-shrink:0;background:#1a1a20;color:#ddd;border:1px solid #333;border-radius:30px;padding:13px 20px;font-size:13px}
-.genres button.active{background:#ed344b;color:white}
-.tabs{display:flex;gap:5px;background:#17171c;padding:6px;border-radius:17px;width:max-content;max-width:100%}
-.tabs button{padding:13px 23px;border:0;background:transparent;color:#aaa;border-radius:12px;font-weight:bold}
+.feature{min-height:300px;border-radius:18px;background:linear-gradient(90deg,#000 5%,#0005),url('https://images.unsplash.com/photo-1536440136628-849c177e76a1') center/cover;display:flex;align-items:end;padding:28px}
+.feature small{color:#e8c45d}.feature h1{font-size:34px;margin:12px 0}.feature p{color:#ddd;font-size:14px;line-height:1.6}
+.watch{display:inline-block;background:var(--red);color:white;padding:12px 20px;border-radius:8px;margin-top:10px;font-weight:bold}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:35px 0 18px}.heading h2{font-size:21px}
+.heading h2:before{content:"";display:inline-block;width:5px;height:26px;background:var(--red);margin-right:10px;vertical-align:middle;border-radius:5px}
+.people,.genres,.movie-row{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:5px 0 15px}
+.person{flex:0 0 100px;text-align:center;cursor:pointer}.person img{width:85px;height:85px;border-radius:50%;object-fit:cover;border:2px solid #333}.person h4{font-size:13px;margin-top:8px;color:#ddd}
+.genres button{flex-shrink:0;background:#1a1a20;color:#ddd;border:1px solid #333;border-radius:30px;padding:12px 19px}
+.genres button.active{background:var(--red);color:white}
+.tabs{display:flex;gap:5px;background:#17171c;padding:6px;border-radius:15px;width:max-content;max-width:100%}
+.tabs button{padding:12px 22px;border:0;background:transparent;color:#aaa;border-radius:11px;font-weight:bold}
 .tabs button.active{background:white;color:#111}
-.movie-row{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:5px 0 15px}
-.movie-card{background:transparent;border-radius:12px;overflow:hidden;flex:0 0 155px;min-width:0;margin-bottom:20px}
-.poster{width:100%;height:220px;object-fit:cover;display:block;background:#242429;border-radius:12px;cursor:pointer;transition:transform .3s}
-.movie-card:hover .poster{transform:scale(1.03)}
-.movie-details{display:block;padding:8px 2px}
-.movie-details h4{font-size:15px;line-height:1.4;margin:8px 0;color:white;overflow-wrap:anywhere}
-.movie-meta{font-size:12px;color:#999;margin-top:6px;line-height:1.6}
-.movie-type{color:#f33d53;font-weight:bold}
-.movie-actor{font-size:13px;color:#ddd;font-weight:bold;margin-top:12px;overflow-wrap:anywhere}
-.movie-actor .mic{color:#f33d53;margin-right:4px}
-.movie-actions{display:none;padding-top:8px}.movie-card.active .movie-actions{display:block}
-.movie-actions .watch{display:block;text-align:center;margin:8px 0;padding:10px;font-size:12px}
+.movie-card{flex:0 0 155px;min-width:0;margin-bottom:15px}
+.poster{width:100%;height:220px;object-fit:cover;display:block;background:#242429;border-radius:12px;cursor:pointer}
+.movie-card h4{font-size:14px;line-height:1.4;margin:8px 2px;color:white}
+.movie-meta{font-size:12px;color:#999;margin:5px 2px}.movie-type{color:#f33d53;font-weight:bold}
+.movie-actor{font-size:12px;color:#ddd;margin:8px 2px}.movie-actions{display:none}.movie-card.active .movie-actions{display:block}
+.movie-actions .watch{display:block;text-align:center;margin:7px 0;padding:10px;font-size:12px}
 .empty-message{color:#aaa;font-size:13px;padding:15px 5px}
-footer{margin-top:65px;background:#101014;padding:40px 0 90px;border-top:1px solid #292930}
-.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
-footer h3{font-size:16px;margin-bottom:18px}footer p,footer a{display:block;color:#aaa;font-size:13px;line-height:1.9;margin-bottom:8px}
-.copy{text-align:center;border-top:1px solid #333;margin-top:30px;padding-top:20px;font-size:11px;color:#777}
+#seriesPage{display:none;padding-top:24px;min-height:70vh}
+.back-button{background:#202027;border:1px solid #38383f;color:#fff;padding:10px 15px;border-radius:9px;margin-bottom:20px}
+.series-cover{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:start}
+.series-cover img{width:100%;max-height:285px;object-fit:cover;border-radius:13px;background:#222}
+.series-info h1{font-size:30px;margin:5px 0 10px}.series-info p{color:#aaa;line-height:1.7;margin:7px 0}
+.series-info .actor-line{color:#ddd;font-weight:bold}
+.season-heading{display:flex;justify-content:space-between;align-items:center;margin:38px 0 18px}
+.season-heading h2{font-size:22px}.season-heading span{color:#999}
+.season-tabs{display:flex;gap:5px;background:#17171c;padding:6px;border:1px solid #303038;border-radius:17px;margin-bottom:22px;overflow:auto}
+.season-tabs button{flex:1;min-width:65px;padding:14px 18px;border:0;border-radius:12px;background:transparent;color:#aaa;font-weight:bold}
+.season-tabs button.active{background:#fff;color:#111}
+.episode-list{display:grid;gap:9px}
+.episode{display:flex;align-items:center;gap:14px;background:#18181e;border:1px solid #303038;border-radius:17px;padding:13px 16px;min-height:96px}
+.episode-number{width:75px;height:75px;flex:0 0 75px;border-radius:15px;background:#24242b;display:grid;place-items:center;font-size:27px;font-weight:bold}
+.episode-info{flex:1;min-width:0}.episode-info h3{font-size:18px;overflow-wrap:anywhere}.episode-info p{font-size:12px;color:#999;margin-top:6px}
+.episode-play{border:0;background:transparent;color:#aab0bd;font-size:25px;padding:10px}
+.episode-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.episode-links a{background:var(--red);padding:8px 12px;border-radius:7px;font-size:12px;font-weight:bold}
+.detail-description{color:#aaa;font-size:15px;line-height:1.8;margin:30px 0}
+footer{margin-top:60px;background:#101014;padding:35px 0 90px;border-top:1px solid #292930}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+footer h3{font-size:16px;margin-bottom:15px}footer p,footer a{display:block;color:#aaa;font-size:13px;line-height:1.9;margin-bottom:7px}
+.copy{text-align:center;border-top:1px solid #333;margin-top:25px;padding-top:18px;font-size:11px;color:#777}
 .bottom{display:none;position:fixed;bottom:0;left:0;width:100%;background:#111115;border-top:1px solid #333;justify-content:space-around;padding:10px 2px;z-index:100}
-.bottom a{text-align:center;color:#999;font-size:11px}.bottom span{display:block;font-size:22px;margin-bottom:5px}.bottom a.active{color:#ed344b}
+.bottom a{text-align:center;color:#999;font-size:11px}.bottom span{display:block;font-size:22px;margin-bottom:5px}.bottom a.active{color:var(--red)}
 @media(max-width:700px){
-.container{padding:0 15px}header{height:65px}nav,.now{display:none}.logo{font-size:18px}
-.search input{width:115px;padding:10px;font-size:11px}.search button{padding:10px}
-.search-box{width:calc(100% - 42px);min-width:155px;top:calc(100% + 7px)}
-.hero{grid-template-columns:1fr}.feature{min-height:250px;padding:20px}.feature h1{font-size:27px}
-.heading{margin:30px 0 16px}.heading h2{font-size:18px}
-.person{flex-basis:95px}.person img{width:85px;height:85px}
-.movie-card{flex-basis:125px}.poster{height:175px}
-.movie-details h4{font-size:14px}.movie-meta{font-size:11px}.movie-actor{font-size:12px}
-.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.bottom{display:flex}footer{padding-bottom:100px}
+ .container{padding:0 15px}header{height:65px;padding:0 15px}nav{display:none}.logo{font-size:18px}
+ .search input{width:115px;padding:10px;font-size:11px}.search button{padding:10px}
+ .search-box{width:calc(100% - 42px);min-width:155px}
+ .hero{grid-template-columns:1fr}.feature{min-height:245px;padding:20px}.feature h1{font-size:27px}
+ .heading{margin:29px 0 15px}.heading h2{font-size:18px}
+ .movie-card{flex-basis:125px}.poster{height:175px}
+ .series-cover{grid-template-columns:115px 1fr;gap:14px}.series-cover img{max-height:180px}
+ .series-info h1{font-size:22px}.series-info p{font-size:13px}
+ .season-heading{margin:30px 0 15px}.season-heading h2{font-size:19px}
+ .season-tabs button{padding:13px 15px}.episode{min-height:86px;padding:10px;gap:11px}
+ .episode-number{width:65px;height:65px;flex-basis:65px;font-size:23px}.episode-info h3{font-size:16px}
+ .episode-play{font-size:22px}.detail-description{font-size:14px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:20px}.bottom{display:flex}footer{padding-bottom:100px}
 }
 </style>
 </head>
 <body>
-<div class="container">
 <header>
  <div class="logo">Rollywood<span>Films</span></div>
- <nav><a href="#">AHABANZA</a><a href="#filime">FILIME</a><a href="#series">SERIES</a><a href="#abasobanuzi">ABASOBANUZI</a></nav>
+ <nav><a href="#" id="homeNav">AHABANZA</a><a href="#filime">FILIME</a><a href="#series">SERIES</a><a href="#abasobanuzi">ABASOBANUZI</a></nav>
  <div class="search">
   <input id="search" placeholder="Shakisha filime..." aria-label="Shakisha filime" autocomplete="off">
   <button id="searchBtn" aria-label="Shakisha">⌕</button>
@@ -84,32 +90,30 @@ footer h3{font-size:16px;margin-bottom:18px}footer p,footer a{display:block;colo
  </div>
 </header>
 
-<section class="hero">
- <div class="feature" id="heroFeature"><div>
-  <small id="heroBadge">FILIME YATORANYIJWE</small>
-  <h1 id="heroTitle">Ikaze kuri RollywoodFilms</h1>
-  <p id="heroText">Menya filime nshya, inkuru zidasanzwe n'uruhererekane ukunda.</p>
-  <a href="#filime" class="watch" id="heroButton">Reba filime →</a>
- </div></div>
- <div class="now"><h3>Iziri kurebwa ubu</h3><div id="nowItems">
-  <div class="now-item"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba" alt=""><p>Filime ikunzwe</p></div>
-  <div class="now-item"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c" alt=""><p>Inkuru nshya</p></div>
-  <div class="now-item"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1" alt=""><p>Series nshya</p></div>
- </div></div>
-</section>
+<main id="homePage" class="container">
+ <section class="hero">
+  <div class="feature" id="heroFeature"><div><small id="heroBadge">FILIME YATORANYIJWE</small><h1 id="heroTitle">Ikaze kuri RollywoodFilms</h1><p id="heroText">Menya filime nshya, inkuru zidasanzwe n'uruhererekane ukunda.</p><a href="#filime" class="watch" id="heroButton">Reba filime →</a></div></div>
+  <div><h3 style="margin-bottom:15px">Iziri kurebwa ubu</h3><div id="nowItems"><p class="empty-message">RollywoodFilms</p></div></div>
+ </section>
+ <section id="abasobanuzi"><div class="heading"><h2>Abasobanuzi</h2></div><div class="people" id="actorsList"><p class="empty-message">Barimo gushakishwa...</p></div></section>
+ <section><div class="heading"><h2>Ibyiciro</h2></div><div class="genres" id="genresList"></div></section>
+ <section id="filime"><div class="heading"><h2>Reba byose</h2></div><p style="color:#999;font-size:13px;margin:0 0 17px 10px">Ibigezweho, abasobanuzi bakunzwe n'ibindi.</p><div class="tabs" id="tabs"><button class="active" data-filter="all">Byose</button><button data-filter="movie">Filime</button><button data-filter="series">Series</button></div></section>
+ <section><div class="heading"><h2>Filime nshya</h2></div><div class="movie-row" id="newMovies"><p class="empty-message">Turimo gushaka amafilime...</p></div></section>
+ <section><div class="heading"><h2>Filime zikunzwe</h2></div><div class="movie-row" id="popularMovies"><p class="empty-message">Nta filime zatoranyijwe.</p></div></section>
+ <section id="series"><div class="heading"><h2>Series nshya</h2></div><div class="movie-row" id="newSeries"><p class="empty-message">Nta series zirashyirwamo.</p></div></section>
+ <div id="categorySections"></div>
+</main>
 
-<section id="abasobanuzi"><div class="heading"><h2>Abasobanuzi</h2></div><div class="people" id="actorsList"><p class="empty-message">Abasobanuzi barimo gushakishwa...</p></div></section>
-<section><div class="heading"><h2>Ibyiciro</h2></div><div class="genres" id="genresList"></div></section>
-<section id="filime">
- <div class="heading"><h2>Reba byose</h2></div>
- <p style="color:#999;font-size:13px;margin:0 0 17px 10px">Ibigezweho, abasobanuzi bakunzwe n'ibindi.</p>
- <div class="tabs" id="tabs"><button class="active" data-filter="all">Byose</button><button data-filter="movie">Filime</button><button data-filter="series">Series</button></div>
-</section>
-<section id="newSection"><div class="heading"><h2>Filime nshya</h2></div><div class="movie-row" id="newMovies"><p class="empty-message">Turimo gushaka amafilime...</p></div></section>
-<section id="popularSection"><div class="heading"><h2>Filime zikunzwe</h2></div><div class="movie-row" id="popularMovies"><p class="empty-message">Nta filime zatoranyijwe.</p></div></section>
-<section id="series"><div class="heading"><h2>Series nshya</h2></div><div class="movie-row" id="newSeries"><p class="empty-message">Nta series zirashyirwamo.</p></div></section>
-<div id="categorySections"></div>
-</div>
+<main id="seriesPage" class="container">
+ <button class="back-button" id="backToHome">← Subira inyuma</button>
+ <section class="series-cover">
+  <img id="detailPoster" src="https://placehold.co/300x450?text=Series" alt="Series poster">
+  <div class="series-info"><h1 id="detailTitle">Series</h1><p id="detailMeta"></p><p class="actor-line" id="detailActor"></p><p id="detailSummary"></p><div id="seriesMainLinks"></div></div>
+ </section>
+ <div class="season-heading"><h2>Ibice</h2><span id="episodeCount"></span></div>
+ <div class="season-tabs" id="seasonTabs"></div>
+ <div class="episode-list" id="episodeList"><p class="empty-message">Ibihe by'uruhererekane birimo gushakishwa...</p></div>
+</main>
 
 <footer><div class="container footer-grid">
  <div><h3>RollywoodFilms</h3><p id="footerText">Reba filime n'uruhererekane ukunda kuri RollywoodFilms.</p></div>
@@ -117,8 +121,7 @@ footer h3{font-size:16px;margin-bottom:18px}footer p,footer a{display:block;colo
  <div><h3>Imbuga nkoranyambaga</h3><a id="youtubeLink" href="#" target="_blank" rel="noopener">YouTube</a><a id="instagramLink" href="#" target="_blank" rel="noopener">Instagram</a><a id="tiktokLink" href="#" target="_blank" rel="noopener">TikTok</a></div>
  <div><h3>Twandikire</h3><a id="emailLink" href="mailto:rollywoodmovies9@gmail.com">Email</a></div>
 </div><div class="container copy">© 2026 RollywoodFilms. Uburenganzira bwose burarinzwe.</div></footer>
-
-<div class="bottom"><a class="active" href="#"><span>⌂</span>Ahabanza</a><a href="#filime"><span>▦</span>Filime</a><a href="#series"><span>▣</span>Series</a><a href="#abasobanuzi"><span>♟</span>Abasobanuzi</a><a href="#categorySections"><span>•••</span>Ibindi</a></div>
+<div class="bottom"><a class="active" href="#" id="bottomHome"><span>⌂</span>Ahabanza</a><a href="#filime"><span>▦</span>Filime</a><a href="#series"><span>▣</span>Series</a><a href="#abasobanuzi"><span>♟</span>Abasobanuzi</a><a href="#categorySections"><span>•••</span>Ibindi</a></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
@@ -132,226 +135,119 @@ const firebaseConfig={
  messagingSenderId:"574130254762",appId:"1:574130254762:web:f97c69ffbcbdb77a1771d3",
  measurementId:"G-S2ZC1GQ6ZR"
 };
-const app=initializeApp(firebaseConfig),db=getDatabase(app);
-const $=id=>document.getElementById(id);
-let allMovies=[],activeFilter="all",activeCategory="",searchTerm="",selectedActorId="",selectedActorName="";
+const app=initializeApp(firebaseConfig),db=getDatabase(app),$=id=>document.getElementById(id);
+let allMovies=[],episodesData={},activeFilter="all",activeCategory="",searchTerm="",selectedSeries=null,activeSeason="";
 
-function safeURL(value){
- try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}
-}
-function makeMovieCard(movie){
- const card=document.createElement("article");card.className="movie-card";
- const img=document.createElement("img");img.className="poster";img.loading="lazy";img.alt=movie.name||"Poster ya filime";
- img.src=safeURL(movie.poster)?movie.poster:"https://placehold.co/300x450?text=No+Poster";
- img.onerror=()=>{img.onerror=null;img.src="https://placehold.co/300x450?text=No+Poster"};
- img.addEventListener("click",()=>card.classList.toggle("active"));
- const details=document.createElement("div");details.className="movie-details";
- const title=document.createElement("h4");title.textContent=movie.name||"Filime";
- const meta=document.createElement("div");meta.className="movie-meta";
- const category=document.createElement("span");category.textContent=movie.category||"Other";
- const type=document.createElement("span");type.className="movie-type";type.textContent=String(movie.type||"movie").toLowerCase()==="series"?" • Series":" • Filime";
- meta.append(category,type);
- const actor=document.createElement("div");actor.className="movie-actor";
- const mic=document.createElement("span");mic.className="mic";mic.textContent="🎙";
- const actorName=document.createElement("span");actorName.textContent=movie.actorName||"Nta musobanuzi";
- actor.append(mic,actorName);
- const actions=document.createElement("div");actions.className="movie-actions";
- if(safeURL(movie.watch)){const a=document.createElement("a");a.className="watch";a.textContent="▶ WATCH";a.href=movie.watch;a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
- if(safeURL(movie.download)){const a=document.createElement("a");a.className="watch";a.textContent="⬇ DOWNLOAD";a.href=movie.download;a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
- details.append(title,meta,actor,actions);card.append(img,details);return card;
-}
+function safeURL(value){try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}}
+function makeLink(label,url){if(!safeURL(url))return null;const a=document.createElement("a");a.className="watch";a.textContent=label;a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}
 function renderRow(id,movies,emptyText){
  const el=$(id);el.replaceChildren();
  if(!movies.length){const p=document.createElement("p");p.className="empty-message";p.textContent=emptyText;el.append(p);return}
- movies.forEach(m=>el.append(makeMovieCard(m)));
+ movies.forEach(movie=>{
+  const card=document.createElement("article");card.className="movie-card";
+  const img=document.createElement("img");img.className="poster";img.loading="lazy";img.alt=movie.name||"Poster";
+  img.src=safeURL(movie.poster)?movie.poster:"https://placehold.co/300x450?text=No+Poster";
+  img.onerror=()=>{img.onerror=null;img.src="https://placehold.co/300x450?text=No+Poster"};
+  const title=document.createElement("h4");title.textContent=movie.name||"Filime";
+  const meta=document.createElement("div");meta.className="movie-meta";meta.textContent=(movie.category||"Other")+" • "+(String(movie.type||"movie").toLowerCase()==="series"?"Series":"Filime");
+  const actor=document.createElement("div");actor.className="movie-actor";actor.textContent="🎙 "+(movie.actorName||"Nta musobanuzi");
+  card.append(img,title,meta,actor);
+  if(String(movie.type||"movie").toLowerCase()==="series"){
+   const open=()=>openSeries(movie);img.addEventListener("click",open);title.style.cursor="pointer";title.addEventListener("click",open);
+   const btn=document.createElement("button");btn.className="watch";btn.textContent="Reba ibice →";btn.style.width="100%";btn.addEventListener("click",open);card.append(btn);
+  }else{
+   img.addEventListener("click",()=>card.classList.toggle("active"));
+   const actions=document.createElement("div");actions.className="movie-actions";
+   const w=makeLink("▶ WATCH",movie.watch),d=makeLink("⬇ DOWNLOAD",movie.download);if(w)actions.append(w);if(d)actions.append(d);card.append(actions);
+  }
+  el.append(card);
+ });
 }
 function visibleMovies(){
  return allMovies.filter(m=>{
-  const name=String(m.name||"").trim().toLowerCase();
-  const type=String(m.type||"movie").toLowerCase();
-  return (!searchTerm||name.startsWith(searchTerm))&&
-   (activeFilter==="all"||(activeFilter==="series"?type==="series":type!=="series"))&&
-   (!activeCategory||String(m.category||"").toLowerCase()===activeCategory.toLowerCase());
+  const name=String(m.name||"").trim().toLowerCase(),type=String(m.type||"movie").toLowerCase();
+  return (!searchTerm||name.startsWith(searchTerm))&&(activeFilter==="all"||(activeFilter==="series"?type==="series":type!=="series"))&&(!activeCategory||String(m.category||"").toLowerCase()===activeCategory.toLowerCase());
  });
 }
 function renderMovies(){
- const list=visibleMovies().sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
- const noResults=searchTerm?"Nta filime ibonetse.":"Nta filime zihari.";
- renderRow("newMovies",list.filter(m=>String(m.type||"movie").toLowerCase()!=="series"),noResults);
- renderRow("popularMovies",list.filter(m=>m.popular===true||m.popular==="true"),searchTerm?noResults:"Nta filime zashyizwe muri Popular na Admin.");
- renderRow("newSeries",list.filter(m=>String(m.type||"").toLowerCase()==="series"),searchTerm?noResults:"Nta series zirashyirwamo.");
- const categories=[...new Set(allMovies.map(m=>m.category).filter(Boolean))];
- const wrap=$("categorySections");wrap.replaceChildren();
- categories.forEach(cat=>{
-  const group=list.filter(m=>String(m.category||"").toLowerCase()===cat.toLowerCase());
-  if(!group.length)return;
-  const section=document.createElement("section"),heading=document.createElement("div");heading.className="heading";
-  const h=document.createElement("h2");h.textContent=cat;heading.append(h);
-  const row=document.createElement("div");row.className="movie-row";
-  group.forEach(m=>row.append(makeMovieCard(m)));section.append(heading,row);wrap.append(section);
- });
+ const list=visibleMovies().sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0)),none=searchTerm?"Nta filime ibonetse.":"Nta filime zihari.";
+ renderRow("newMovies",list.filter(m=>String(m.type||"movie").toLowerCase()!=="series"),none);
+ renderRow("popularMovies",list.filter(m=>m.popular===true||m.popular==="true"),searchTerm?none:"Nta filime zashyizwe muri Popular na Admin.");
+ renderRow("newSeries",list.filter(m=>String(m.type||"").toLowerCase()==="series"),searchTerm?none:"Nta series zirashyirwamo.");
+ const cats=[...new Set(allMovies.map(m=>m.category).filter(Boolean))],wrap=$("categorySections");wrap.replaceChildren();
+ cats.forEach(cat=>{const group=list.filter(m=>String(m.category||"").toLowerCase()===cat.toLowerCase());if(!group.length)return;const section=document.createElement("section"),h=document.createElement("div");h.className="heading";const title=document.createElement("h2");title.textContent=cat;h.append(title);const row=document.createElement("div");row.className="movie-row";section.append(h,row);wrap.append(section);group.forEach(m=>{const tmp=document.createElement("div");renderSingleInto(tmp,m);row.append(...tmp.childNodes)})});
 }
-function renderActors(data){
- const el=$("actorsList");el.replaceChildren();
- const actors=Object.entries(data||{});
- if(!actors.length){
-  const p=document.createElement("p");p.className="empty-message";p.textContent="Nta basobanuzi barashyirwamo.";el.append(p);return;
- }
- actors.forEach(([id,actor])=>{
-  const item=document.createElement("div");item.className="person";
-  item.style.cursor="pointer";
-  item.setAttribute("role","button");
-  item.setAttribute("tabindex","0");
-  item.setAttribute("aria-label","Reba filime zasobanuwe na "+(actor.name||"uyu musobanuzi"));
-  const img=document.createElement("img");img.loading="lazy";img.alt=actor.name||"Umusobanuzi";
-  img.src=safeURL(actor.photo)?actor.photo:"https://placehold.co/100x100";
-  const name=document.createElement("h4");name.textContent=actor.name||"Umusobanuzi";
-  item.append(img,name);
-
-  const chooseActor=()=>{
-   selectedActorId=selectedActorId===id?"":id;
-   selectedActorName=selectedActorId?(actor.name||"Umusobanuzi"):"";
-   activeFilter="all";
-   activeCategory="";
-   updateTabs();
-   renderGenres();
-   renderMovies();
-   if(selectedActorId){
-    $("filime").scrollIntoView({behavior:"smooth",block:"start"});
-   }
-  };
-  item.addEventListener("click",chooseActor);
-  item.addEventListener("keydown",e=>{
-   if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseActor();}
-  });
-  el.append(item);
- });
+function renderSingleInto(target,movie){
+ const type=String(movie.type||"movie").toLowerCase(),card=document.createElement("article");card.className="movie-card";const img=document.createElement("img");img.className="poster";img.src=safeURL(movie.poster)?movie.poster:"https://placehold.co/300x450?text=No+Poster";img.alt=movie.name||"Poster";const h=document.createElement("h4");h.textContent=movie.name||"Filime";card.append(img,h);if(type==="series"){img.onclick=()=>openSeries(movie);h.onclick=()=>openSeries(movie);const b=document.createElement("button");b.className="watch";b.textContent="Reba ibice →";b.onclick=()=>openSeries(movie);card.append(b)}else{img.onclick=()=>card.classList.toggle("active");const links=document.createElement("div");links.className="movie-actions";const w=makeLink("▶ WATCH",movie.watch),d=makeLink("⬇ DOWNLOAD",movie.download);if(w)links.append(w);if(d)links.append(d);card.append(links)}target.append(card)
 }
 function renderGenres(){
- const categories=[...new Set(allMovies.map(m=>m.category).filter(Boolean))],el=$("genresList");el.replaceChildren();
- const all=document.createElement("button");all.textContent="Byose";all.className=activeCategory?"":"active";
- all.onclick=()=>{activeCategory="";renderGenres();renderMovies()};el.append(all);
- categories.forEach(cat=>{
-  const b=document.createElement("button");b.textContent=cat;b.className=activeCategory===cat?"active":"";
-  b.onclick=()=>{activeCategory=activeCategory===cat?"":cat;activeFilter="all";updateTabs();renderGenres();renderMovies()};
-  el.append(b);
+ const cats=[...new Set(allMovies.map(m=>m.category).filter(Boolean))],el=$("genresList");el.replaceChildren();const all=document.createElement("button");all.textContent="Byose";all.className=activeCategory?"":"active";all.onclick=()=>{activeCategory="";renderGenres();renderMovies()};el.append(all);
+ cats.forEach(cat=>{const b=document.createElement("button");b.textContent=cat;b.className=activeCategory===cat?"active":"";b.onclick=()=>{activeCategory=activeCategory===cat?"":cat;activeFilter="all";updateTabs();renderGenres();renderMovies()};el.append(b)});
+}
+function updateTabs(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter))}
+function renderActors(data){
+ const el=$("actorsList");el.replaceChildren();const entries=Object.entries(data||{});if(!entries.length){const p=document.createElement("p");p.className="empty-message";p.textContent="Nta basobanuzi barashyirwamo.";el.append(p);return}
+ entries.forEach(([id,a])=>{const d=document.createElement("div");d.className="person";const img=document.createElement("img");img.src=safeURL(a.photo)?a.photo:"https://placehold.co/100x100";img.alt=a.name||"Umusobanuzi";const h=document.createElement("h4");h.textContent=a.name||"Umusobanuzi";d.append(img,h);d.onclick=()=>{activeFilter="all";activeCategory="";searchTerm="";$("search").value="";updateTabs();renderGenres();renderMovies();$("filime").scrollIntoView({behavior:"smooth"})};el.append(d)});
+}
+function openSeries(series){
+ selectedSeries=series;activeSeason="";
+ $("homePage").style.display="none";$("seriesPage").style.display="block";$("searchSuggestions").hidden=true;
+ $("detailTitle").textContent=series.name||"Series";
+ $("detailPoster").src=safeURL(series.poster)?series.poster:"https://placehold.co/300x450?text=Series";
+ $("detailMeta").textContent=[series.category||"Series",series.releaseYear||series.year||"",series.language||""].filter(Boolean).join(" • ");
+ $("detailActor").textContent="🎙 "+(series.actorName||"Nta musobanuzi");
+ $("detailSummary").textContent=series.description||series.summary||"Hitamo Season kugira ngo urebe Episodes zayo.";
+ const links=$("seriesMainLinks");links.replaceChildren();const w=makeLink("▶ REBA SERIES",series.watch),d=makeLink("⬇ DOWNLOAD",series.download);if(w)links.append(w);if(d)links.append(d);
+ renderSeasons();window.scrollTo({top:0,behavior:"smooth"});
+}
+function getSeasons(series){
+ // Expected Firebase structure: episodes/{seriesId}/{seasonNumber}/{episodeId}
+ const raw=episodesData[series.id]||series.episodes||series.seasons||{};
+ if(Array.isArray(raw))return raw.map((v,i)=>[String(i+1),v]);
+ return Object.entries(raw).sort((a,b)=>Number(a[0])-Number(b[0]));
+}
+function normalizeEpisodes(value){
+ if(Array.isArray(value))return value.map((e,i)=>({id:String(i),...(e||{}),episode:e?.episode||e?.number||i+1}));
+ return Object.entries(value||{}).map(([id,e])=>({id,...(e||{}),episode:e?.episode||e?.number||id}));
+}
+function renderSeasons(){
+ const seasons=getSeasons(selectedSeries),tabs=$("seasonTabs"),list=$("episodeList");tabs.replaceChildren();list.replaceChildren();
+ if(!seasons.length){$("episodeCount").textContent="Nta Season zihari";const p=document.createElement("p");p.className="empty-message";p.textContent="Nta Episodes zirashyirwamo kuri iyi Series. Ongeramo muri Firebase: episodes / "+selectedSeries.id+" / 1 / episode1.";list.append(p);return}
+ if(!activeSeason)activeSeason=String(seasons[0][0]);
+ const current=seasons.find(([key])=>String(key)===String(activeSeason))||seasons[0];activeSeason=String(current[0]);
+ seasons.forEach(([key])=>{const b=document.createElement("button");b.textContent="S"+key;b.className=String(key)===activeSeason?"active":"";b.onclick=()=>{activeSeason=String(key);renderSeasons()};tabs.append(b)});
+ const eps=normalizeEpisodes(current[1]);$("episodeCount").textContent="Season "+activeSeason+" · "+eps.length+" Episodes";
+ if(!eps.length){const p=document.createElement("p");p.className="empty-message";p.textContent="Nta Episodes ziri muri iyi Season.";list.append(p);return}
+ eps.sort((a,b)=>Number(a.episode)-Number(b.episode)).forEach((ep,i)=>{
+  const row=document.createElement("article");row.className="episode";const num=document.createElement("div");num.className="episode-number";num.textContent=ep.episode||i+1;
+  const info=document.createElement("div");info.className="episode-info";const h=document.createElement("h3");h.textContent=ep.name||ep.title||("Episode "+(ep.episode||i+1));info.append(h);
+  if(ep.description){const p=document.createElement("p");p.textContent=ep.description;info.append(p)}
+  const links=document.createElement("div");links.className="episode-links";const watch=makeLink("▶ WATCH",ep.watch||ep.videoUrl||ep.link),download=makeLink("⬇ DOWNLOAD",ep.download);if(watch)links.append(watch);if(download)links.append(download);if(links.children.length)info.append(links);
+  const play=document.createElement("button");play.className="episode-play";play.textContent="▶";play.setAttribute("aria-label","Reba "+h.textContent);play.onclick=()=>{const url=ep.watch||ep.videoUrl||ep.link;if(safeURL(url))window.open(url,"_blank","noopener");else if(safeURL(ep.download))window.open(ep.download,"_blank","noopener");else alert("Nta link yo kureba yashyizwe kuri iyi Episode.")};
+  row.append(num,info,play);list.append(row);
  });
 }
-function updateTabs(){
- document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter));
-}
-function setSocial(id,url){
- const a=$(id);if(safeURL(url)){a.href=url;a.style.display="block"}else{a.style.display="none"}
-}
-function applySettings(s){
- s=s||{};
- $("heroTitle").textContent=s.heroTitle||"Ikaze kuri RollywoodFilms";
- $("heroBadge").textContent=s.heroBadge||"FILIME YATORANYIJWE";
- $("heroText").textContent=s.heroText||"Menya filime nshya, inkuru zidasanzwe n'uruhererekane ukunda.";
- $("heroButton").textContent=(s.heroButton||"Reba filime")+" →";
- $("heroButton").href=safeURL(s.heroLink)?s.heroLink:"#filime";
- const feature=$("heroFeature");
- if(safeURL(s.heroImage))feature.style.backgroundImage=`linear-gradient(90deg,#000 5%,#0004),url("${s.heroImage}")`;
- const now=$("nowItems");now.replaceChildren();
- for(let i=1;i<=3;i++){
-  const title=s["now"+i+"Title"],photo=s["now"+i+"Image"];
-  if(!title&&!photo)continue;
-  const item=document.createElement("div");item.className="now-item";
-  const img=document.createElement("img");img.alt=title||"";img.src=safeURL(photo)?photo:"https://placehold.co/190x120?text=Rollywood";
-  const p=document.createElement("p");p.textContent=title||"";item.append(img,p);now.append(item);
- }
- if(!now.children.length){
-  [["Filime ikunzwe","https://images.unsplash.com/photo-1489599849927-2ee91cede3ba"],["Inkuru nshya","https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c"],["Series nshya","https://images.unsplash.com/photo-1440404653325-ab127d49abc1"]].forEach(([t,u])=>{
-   const d=document.createElement("div");d.className="now-item";const i=document.createElement("img");i.src=u;const p=document.createElement("p");p.textContent=t;d.append(i,p);now.append(d);
-  });
- }
- $("footerText").textContent=s.footerText||"Reba filime n'uruhererekane ukunda kuri RollywoodFilms.";
- setSocial("youtubeLink",s.youtube);setSocial("instagramLink",s.instagram);setSocial("tiktokLink",s.tiktok);
- if(s.contactEmail){$("emailLink").href="mailto:"+s.contactEmail;$("emailLink").textContent=s.contactEmail}
-}
-$("tabs").addEventListener("click",e=>{
- const b=e.target.closest("button[data-filter]");if(!b)return;
- activeFilter=b.dataset.filter;activeCategory="";updateTabs();renderGenres();renderMovies();
-});
-
-// SEARCH: autocomplete y'amazina ya filime uko uyandika
+function showHome(){ $("seriesPage").style.display="none";$("homePage").style.display="block";selectedSeries=null;window.scrollTo({top:0,behavior:"smooth"})}
+$("backToHome").onclick=showHome;$("homeNav").onclick=e=>{e.preventDefault();showHome()};$("bottomHome").onclick=e=>{e.preventDefault();showHome()};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;activeFilter=b.dataset.filter;activeCategory="";updateTabs();renderGenres();renderMovies()});
 function search(){
- const input=$("search");
- const box=$("searchSuggestions");
- searchTerm=input.value.trim().toLocaleLowerCase();
-
- box.replaceChildren();
- if(!searchTerm){
-  box.hidden=true;
-  renderMovies();
-  return;
- }
-
- const matches=allMovies.filter(m=>
-  String(m.name||"").trim().toLocaleLowerCase().startsWith(searchTerm)
- );
-
- box.hidden=false;
- if(!matches.length){
-  const empty=document.createElement("div");
-  empty.className="search-empty";
-  empty.textContent="Nta filime ibonetse.";
-  box.append(empty);
-  renderMovies();
-  return;
- }
-
- matches.slice(0,10).forEach(movie=>{
-  const item=document.createElement("div");
-  item.className="search-result";
-  item.textContent=movie.name||"Filime";
-  item.setAttribute("role","option");
-  item.tabIndex=0;
-
-  const chooseMovie=()=>{
-   input.value=movie.name||"";
-   searchTerm=String(movie.name||"").trim().toLocaleLowerCase();
-   box.hidden=true;
-   activeFilter="all";
-   activeCategory="";
-   updateTabs();
-   renderGenres();
-   renderMovies();
-   $("filime").scrollIntoView({behavior:"smooth",block:"start"});
-  };
-  item.addEventListener("click",chooseMovie);
-  item.addEventListener("keydown",e=>{
-   if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseMovie()}
-  });
-  box.append(item);
- });
-
+ const input=$("search"),box=$("searchSuggestions");searchTerm=input.value.trim().toLowerCase();box.replaceChildren();
+ if(!searchTerm){box.hidden=true;renderMovies();return}
+ const matches=allMovies.filter(m=>String(m.name||"").trim().toLowerCase().startsWith(searchTerm));box.hidden=false;
+ if(!matches.length){const p=document.createElement("div");p.className="search-empty";p.textContent="Nta filime ibonetse.";box.append(p);renderMovies();return}
+ matches.slice(0,10).forEach(m=>{const d=document.createElement("div");d.className="search-result";d.textContent=m.name||"Filime";d.tabIndex=0;const choose=()=>{input.value=m.name||"";searchTerm=String(m.name||"").toLowerCase();box.hidden=true;activeFilter="all";activeCategory="";updateTabs();renderGenres();renderMovies();if(String(m.type||"").toLowerCase()==="series")openSeries(m);else $("filime").scrollIntoView({behavior:"smooth"})};d.onclick=choose;d.onkeydown=e=>{if(e.key==="Enter")choose()};box.append(d)});
  renderMovies();
 }
-$("search").addEventListener("input",search);
-$("searchBtn").addEventListener("click",search);
-$("search").addEventListener("keydown",e=>{
- if(e.key==="Escape")$("searchSuggestions").hidden=true;
- if(e.key==="Enter"){
-  const first=$("searchSuggestions").querySelector(".search-result");
-  if(first)first.click();
- }
-});
-document.addEventListener("click",e=>{
- if(!e.target.closest(".search"))$("searchSuggestions").hidden=true;
-});
-
-onValue(ref(db,"movies"),snap=>{
- const data=snap.val()||{};
- allMovies=Object.entries(data).map(([id,m])=>({id,...(m||{})}));
- renderGenres();renderMovies();
- 
- // Iyo filime zije nyuma yo kwandika, autocomplete nayo ihita ivugururwa.
- if($("search").value.trim())search();
-},err=>{
- console.error("Movies:",err);
- renderRow("newMovies",[],"Ntibyashobotse gufungura filime. Reba Internet na Firebase Rules.");
-});
+$("search").addEventListener("input",search);$("searchBtn").onclick=search;$("search").addEventListener("keydown",e=>{if(e.key==="Escape")$("searchSuggestions").hidden=true;if(e.key==="Enter")$("searchSuggestions").querySelector(".search-result")?.click()});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("searchSuggestions").hidden=true});
+function setSocial(id,url){const a=$(id);if(safeURL(url)){a.href=url;a.style.display="block"}else a.style.display="none"}
+function applySettings(s){
+ s=s||{};$("heroTitle").textContent=s.heroTitle||"Ikaze kuri RollywoodFilms";$("heroBadge").textContent=s.heroBadge||"FILIME YATORANYIJWE";$("heroText").textContent=s.heroText||"Menya filime nshya, inkuru zidasanzwe n'uruhererekane ukunda.";$("heroButton").textContent=(s.heroButton||"Reba filime")+" →";$("heroButton").href=safeURL(s.heroLink)?s.heroLink:"#filime";
+ if(safeURL(s.heroImage))$("heroFeature").style.backgroundImage=`linear-gradient(90deg,#000 5%,#0005),url("${s.heroImage}")`;
+ $("footerText").textContent=s.footerText||"Reba filime n'uruhererekane ukunda kuri RollywoodFilms.";setSocial("youtubeLink",s.youtube);setSocial("instagramLink",s.instagram);setSocial("tiktokLink",s.tiktok);if(s.contactEmail){$("emailLink").href="mailto:"+s.contactEmail;$("emailLink").textContent=s.contactEmail}
+}
+onValue(ref(db,"movies"),snap=>{allMovies=Object.entries(snap.val()||{}).map(([id,m])=>({id,...(m||{})}));renderGenres();renderMovies();if($("search").value.trim())search()},err=>{console.error(err);$("newMovies").textContent="Ntibyashobotse gufungura filime. Reba Internet na Firebase Rules."});
+onValue(ref(db,"episodes"),snap=>{episodesData=snap.val()||{};if(selectedSeries)renderSeasons()},err=>console.error("Episodes:",err));
 onValue(ref(db,"actors"),snap=>renderActors(snap.val()||{}),err=>console.error("Actors:",err));
 onValue(ref(db,"siteSettings"),snap=>applySettings(snap.val()||{}),err=>console.error("Settings:",err));
 </script>
